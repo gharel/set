@@ -32,8 +32,8 @@ test.describe('leçons', () => {
     await expect(page.getByRole('tabpanel').getByRole('checkbox').first()).toBeChecked();
 
     const lien = page.getByRole('link', { name: /S’entraîner : Caler le tempo/ });
-    await expect(lien).toHaveAttribute('href', '#/exercice/caler?niveau=moyen');
-    await expect(page.getByRole('link', { name: /S’entraîner : Qui va plus vite/ })).toHaveAttribute('href', '#/exercice/plus-vite?niveau=facile');
+    await expect(lien).toHaveAttribute('href', '#/exercice/caler?niveau=moyen&depuis=%2Flecons%2F2.3');
+    await expect(page.getByRole('link', { name: /S’entraîner : Qui va plus vite/ })).toHaveAttribute('href', '#/exercice/plus-vite?niveau=facile&depuis=%2Flecons%2F2.3');
     await sansDefilementHorizontal(page);
   });
 

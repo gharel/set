@@ -104,7 +104,7 @@ test('journal : évaluer un mix et retrouver « À travailler » dans le journal
   // Les deux critères les plus bas : basses (2), puis phrasé (3, premier dans l’ordre de la grille).
   await expect(page.getByRole('link', { name: /^leçon 3\.2/ })).toHaveAttribute('href', '#/lecons/3.2');
   await expect(page.getByRole('link', { name: /^leçon 3\.1/ })).toHaveAttribute('href', '#/lecons/3.1');
-  await expect(page.getByRole('link', { name: 'Bascule des basses', exact: true })).toHaveAttribute('href', '#/exercice/basses');
+  await expect(page.getByRole('link', { name: 'Bascule des basses', exact: true })).toHaveAttribute('href', '#/exercice/basses?depuis=%2Fjournal');
   await expect(page.getByRole('link', { name: /Warm-up de vendredi/ }).first()).toBeVisible();
 });
 

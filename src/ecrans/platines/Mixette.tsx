@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { ChevronDown, Headphones } from 'lucide-react';
 import { EQ_MAX_DB, EQ_MIN_DB, GAIN_MAX_DB, GAIN_MIN_DB, moteur, useMoteur, type CourbeCrossfader, type CourbeFader } from '@/audio';
+import { reglerUn } from '@/app/reglages';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import type { AidesVisuelles } from '@/domaine/exercices';
@@ -333,7 +334,10 @@ function MasterEtCasque({ preEcoute }: { preEcoute: boolean }) {
               ['franche', 'Franche'],
             ]}
             valeur={m.courbeXf}
-            onChange={(v) => moteur.courbeCrossfader(v)}
+            onChange={(v) => {
+              moteur.courbeCrossfader(v);
+              void reglerUn('courbeCrossfader', v);
+            }}
           />
         </div>
       </div>

@@ -165,7 +165,7 @@ function Sentrainer({ lecon, etat }: { lecon: Lecon; etat: EtatLecon | null }) {
             variant={i === 0 ? 'default' : 'outline'}
             className="h-auto min-h-11 w-full justify-start py-2 text-left whitespace-normal"
           >
-            <Link to={lienExercice(e.id, e.niveau, e.variante)}>
+            <Link to={lienExercice(e.id, e.niveau, e.variante, `/lecons/${lecon.id}`)}>
               <Disc3 aria-hidden="true" />
               <span className="flex min-w-0 flex-col">
                 <span>{fr(`S’entraîner : ${e.libelle ?? CATALOGUE[e.id].titre}`)}</span>

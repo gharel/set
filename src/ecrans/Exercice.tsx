@@ -23,6 +23,7 @@ import {
 import { nouvelleGraine } from "@/domaine/hasard";
 import { NIVEAUX, type IdExercice, type Niveau } from "@/domaine/types";
 import { enregistrerEssaiDb } from "@/donnees/progression";
+import { origineDe, type Origine } from "./commun/libelles";
 import { ActiverSon, LIBELLES_NIVEAU, useEcranAllume } from "./platines/commun";
 import {
   DemarrageAuto,
@@ -47,17 +48,21 @@ function lire<T extends string>(
     : null;
 }
 
-/** Quitter : retour à l’écran précédent de l’appli, sinon aux platines. */
-function Quitter() {
+/**
+ * Quitter : retour à l’écran d’où l’exercice a été lancé (fiche leçon, parcours, platines, journal) ; sans origine
+ * connue, à l’écran précédent de l’appli, sinon aux platines.
+ */
+function Quitter({ origine }: { origine: Origine | null }) {
   const naviguer = useNavigate();
+  const vers = origine ? `, retour : ${origine.libelle}` : "";
   return (
     <Button asChild variant="ghost" size="icon" className="-ml-1 shrink-0">
       <Link
-        to="/platines"
-        aria-label="Quitter l’exercice (l’essai ne sera pas enregistré)"
-        title="Quitter l’exercice"
+        to={origine?.vers ?? "/platines"}
+        aria-label={`Quitter l’exercice${vers} (l’essai ne sera pas enregistré)`}
+        title={`Quitter l’exercice${vers}`}
         onClick={(e) => {
-          if ((window.history.state as { idx?: number } | null)?.idx) {
+          if (!origine && (window.history.state as { idx?: number } | null)?.idx) {
             e.preventDefault();
             void naviguer(-1);
           }
@@ -147,6 +152,7 @@ export default function Exercice() {
       ? Number(texteGraine) >>> 0
       : null;
   const e2e = params.get("e2e") === "1";
+  const origine = origineDe(params.get("depuis"));
 
   // Sans graine dans l’adresse : on en tire une et on l’écrit, pour pouvoir rejouer l’essai.
   useEffect(() => {
@@ -219,7 +225,12 @@ export default function Exercice() {
       (performance.now() - debut.current) / 1000,
     );
     enregistrerEssaiDb(essai)
-      .then((n) => naviguer(`/bilan/${n}`, { replace: true }))
+      .then((n) =>
+        naviguer(
+          `/bilan/${n}${origine ? `?depuis=${encodeURIComponent(origine.vers)}` : ""}`,
+          { replace: true },
+        ),
+      )
       .catch(() => {
         setEnregistrement(false);
         toast("L’essai n’a pas pu être enregistré dans le journal.");
@@ -230,7 +241,7 @@ export default function Exercice() {
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:px-4">
-          <Quitter />
+          <Quitter origine={origine} />
           <h1 className="min-w-0 flex-1 truncate text-lg sm:text-xl">
             {fiche.titre}
           </h1>

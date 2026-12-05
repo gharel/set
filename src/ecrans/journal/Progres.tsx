@@ -113,7 +113,7 @@ function CourbeExercice({ essais }: { essais: Essai[] }) {
           ))}
         </dl>
       </div>
-      <Link to={lienExercice(exercice, niveau === 'tous' ? undefined : niveau)} className="lien w-fit text-sm">
+      <Link to={lienExercice(exercice, niveau === 'tous' ? undefined : niveau, undefined, '/journal/progres')} className="lien w-fit text-sm">
         S’entraîner{ESPACE_INSECABLE}: {fiche.titre}
       </Link>
     </Carte>

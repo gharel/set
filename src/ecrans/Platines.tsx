@@ -137,7 +137,7 @@ function BarreSession() {
 function ListeExercices() {
   const essais = useLiveQuery(() => db.essais.toArray(), []);
   const [niveau, setNiveau] = useState<Niveau>('facile');
-  const lien = (id: IdExercice, variante?: string) => `/exercice/${id}?niveau=${niveau}${variante ? `&variante=${variante}` : ''}`;
+  const lien = (id: IdExercice, variante?: string) => `/exercice/${id}?niveau=${niveau}${variante ? `&variante=${variante}` : ''}&depuis=/platines`;
   return (
     <section aria-labelledby="titre-exercices" id="exercices" className="flex scroll-mt-20 flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-3">

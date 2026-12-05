@@ -99,7 +99,7 @@ describe('seuils', () => {
   it('fusionne les seuils réglés, en ignorant l’inconnu et en bornant', () => {
     const reglages = { lancer: { reussiMs: 15, inconnu: 3 }, taper: { reussiMs: 1000, presqueMs: Number.NaN } };
     expect(seuilsDe('lancer', reglages)).toEqual({ reussiMs: 15, presqueMs: 50 });
-    expect(seuilsDe('taper', reglages)).toEqual({ reussiMs: 100, presqueMs: 50, fautesPresque: 2 });
+    expect(seuilsDe('taper', reglages)).toEqual({ reussiMs: 100, presqueMs: 50, fautesReussi: 1, fautesPresque: 2 });
     expect(seuilsDe('niveaux', undefined)).toEqual(SEUILS_DEFAUT.niveaux);
     expect(seuilsModifies('lancer', reglages)).toBe(true);
     expect(seuilsModifies('niveaux', reglages)).toBe(false);

@@ -310,4 +310,29 @@ test.describe('avant l’essai et pendant', () => {
     await expect(page).toHaveURL(/#\/bilan\/\d+$/, { timeout: 15_000 });
     await expect(page.getByRole('link', { name: 'Recommencer' })).toHaveAttribute('href', /direct=1/);
   });
+
+  test('lancé depuis la fiche 1.1 : Quitter et le bilan ramènent à la leçon', async ({ page }) => {
+    await profilPret(page);
+    await page.goto('./#/lecons/1.1');
+    const lien = page.getByRole('link', { name: /S’entraîner : Taper les temps/ });
+    await expect(lien).toHaveAttribute('href', /depuis=%2Flecons%2F1\.1/);
+
+    await page.goto('./#/exercice/taper?niveau=facile&graine=4242&depuis=%2Flecons%2F1.1&direct=1&e2e=1');
+    await expect(page.getByRole('link', { name: /Quitter l’exercice, retour : Leçon 1\.1/ })).toHaveAttribute('href', '#/lecons/1.1');
+    await expect(page.getByTestId('commencer')).toBeEnabled({ timeout: 90_000 });
+    await page.getByTestId('commencer').click();
+    await page.waitForTimeout(800);
+    await page.evaluate(() => (window as unknown as { __setExercice?: { terminer: () => boolean } }).__setExercice?.terminer());
+    await expect(page).toHaveURL(/#\/bilan\/\d+\?depuis=%2Flecons%2F1\.1$/, { timeout: 15_000 });
+
+    // Le bilan dit ce qu’il manque pour la leçon et y ramène ; « Recommencer » garde l’origine.
+    await expect(page.getByTestId('pour-la-lecon')).toContainText('leçon 1.1');
+    await expect(page.getByTestId('raison')).toContainText('Pas encore réussi');
+    await expect(page.getByRole('link', { name: 'Recommencer' })).toHaveAttribute('href', /depuis=%2Flecons%2F1\.1/);
+    await expect(page.getByRole('link', { name: 'Leçon 1.1', exact: true })).toHaveAttribute('href', '#/lecons/1.1');
+    await sansDefilementHorizontal(page, 'bilan depuis la leçon');
+    await sansViolation(page, 'bilan depuis la leçon');
+    await page.getByRole('link', { name: 'Revenir à la leçon 1.1' }).click();
+    await expect(page).toHaveURL(/#\/lecons\/1\.1$/);
+  });
 });

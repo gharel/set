@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.3.0 (5 décembre 2026)
+
+- **Retours selon l’endroit d’où l’on vient** : un exercice lancé depuis une fiche leçon, le parcours, les platines ou le journal y ramène, par « Quitter » comme par le bilan, qui nomme l’écran (« Leçon 1.1 »). Lancé d’une leçon, le bilan dit si l’essai compte pour elle et propose « Revenir à la leçon ».
+- **Taper les temps** : un temps oublié ou un tap en trop n’empêche plus « Réussi » ; le bilan dit pourquoi un essai n’est pas encore réussi (écart trop grand, temps oubliés, taps hors du 1). Nouveau seuil réglable dans Réglages.
+
 ## 0.2.0 (5 décembre 2026)
 
 Passe sur les exercices pour qu’ils frustrent moins.

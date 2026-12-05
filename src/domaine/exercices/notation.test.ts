@@ -1,9 +1,10 @@
 // Notation des exercices sur des cas construits (spec 004 § Tests).
 import { describe, expect, it } from 'vitest';
-import { ESPACE_INSECABLE as e } from '../format';
+import { ESPACE_INSECABLE as e, fr } from '../format';
 import { lireTonalite } from '../harmonie';
 import type { Tonalite } from '../types';
 import {
+  raisonTaper,
   analyserLancement,
   libelleVerdict,
   noterBasses,
@@ -59,10 +60,23 @@ describe('Taper les temps', () => {
   it('au-delà de 50 ms → à retravailler ; oublis comptés', () => {
     const t = temps16();
     expect(noterTaper({ taps: t.map((x) => x - 0.07), temps: t }, 'facile').verdict).toBe('retravailler');
-    const r = noterTaper({ taps: t.slice(0, 15), temps: t }, 'facile');
-    expect(valeur(r, 'oublies')).toBe(1);
+    // Un oubli est admis pour « réussi » (seuil fautesReussi), deux font tomber à « presque ».
+    const un = noterTaper({ taps: t.slice(0, 15), temps: t }, 'facile');
+    expect(valeur(un, 'oublies')).toBe(1);
+    expect(un.verdict).toBe('reussi');
+    expect(raisonTaper(un.mesures, un.verdict)).toBeNull();
+    const r = noterTaper({ taps: t.slice(0, 14), temps: t }, 'facile');
+    expect(valeur(r, 'oublies')).toBe(2);
     expect(r.verdict).toBe('presque');
+    expect(raisonTaper(r.mesures, r.verdict)).toBe(fr('Pas encore réussi : 2 temps oubliés, pour 1 admis au plus.'));
     expect(noterTaper({ taps: [], temps: t }, 'facile').verdict).toBe('retravailler');
+  });
+
+  it('raison : l’écart moyen au-dessus du seuil est nommé', () => {
+    const t = temps16();
+    const r = noterTaper({ taps: t.map((x) => x + 0.03), temps: t }, 'facile');
+    expect(r.verdict).toBe('presque');
+    expect(raisonTaper(r.mesures, r.verdict)).toBe(fr('Pas encore réussi : l’écart moyen (30 ms) dépasse 25 ms.'));
   });
 
   it('mode « le 1 » : un tap sur le temps 3 est raté', () => {

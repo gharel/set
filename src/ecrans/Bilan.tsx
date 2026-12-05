@@ -2,7 +2,7 @@
 // « Recommencer », « Rejouer cet essai » et « Niveau suivant » ; pour la Transition complète, les cinq critères et la
 // frise mesure par mesure, que l’on peut réécouter (reconstitution).
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookOpen, ChevronLeft, ChevronRight, Repeat, RotateCcw } from 'lucide-react';
 import { useReglages } from '@/app/reglages';
@@ -15,6 +15,7 @@ import {
   MENTION_SEUILS,
   niveauSuivant,
   preparerEssai,
+  raisonTaper,
   seuilsDe,
   VARIANTES_TRANSITION,
   type VarianteTransition,
@@ -26,6 +27,9 @@ import { db } from '@/donnees/db';
 import { genererPiste, pisteNumero } from '@/pistes';
 import { cn } from '@/lib/utils';
 import { LIBELLES_NIVEAU } from './platines/commun';
+import { ORIGINE_PLATINES, origineDe } from './commun/libelles';
+import { leconsDeLExercice } from '@/domaine/parcours';
+import { OPTIONS_PARCOURS } from '@/donnees/progression';
 import { LecteurDemo } from './platines/LecteurDemo';
 import { BadgeVerdict, texteMesurePrincipale } from './platines/Verdict';
 
@@ -34,12 +38,16 @@ const FORMAT_DATE = new Intl.DateTimeFormat('fr-FR', {
   timeStyle: 'short',
 });
 
-/** Lien vers un exercice ; `direct` saute les étapes et l’exemple (on recommence ce qu’on vient de faire). */
-function lienExercice(id: IdExercice, niveau: Niveau, variante?: string, graine?: number, direct = false): string {
+/**
+ * Lien vers un exercice ; `direct` saute les étapes et l’exemple (on recommence ce qu’on vient de faire) ; `depuis`
+ * garde l’écran d’origine, pour que « Quitter » et le bilan suivant y ramènent encore.
+ */
+function lienExercice(id: IdExercice, niveau: Niveau, variante?: string, graine?: number, direct = false, depuis?: string): string {
   const p = new URLSearchParams({ niveau });
   if (variante) p.set('variante', variante);
   if (graine !== undefined) p.set('graine', String(graine));
   if (direct) p.set('direct', '1');
+  if (depuis) p.set('depuis', depuis);
   return `/exercice/${id}?${p.toString()}`;
 }
 
@@ -235,6 +243,11 @@ export default function Bilan() {
   const { id: brut } = useParams();
   const n = Number(brut);
   const r = useReglages();
+  const [params] = useSearchParams();
+  const origineLue = origineDe(params.get('depuis'));
+  const origine = origineLue ?? ORIGINE_PLATINES;
+  const depuis = origineLue?.vers;
+  const etatLecon = useLiveQuery(async () => (origine.lecon ? ((await db.lecons.get(origine.lecon)) ?? null) : null), [origine.lecon]);
   const essai = useLiveQuery(async () => (Number.isInteger(n) && n > 0 ? ((await db.essais.get(n)) ?? null) : null), [n]);
   const tous = useLiveQuery(async () => (essai ? db.essais.where('exercice').equals(essai.exercice).toArray() : []), [essai?.exercice]);
   const demo = useMemo(() => (essai?.exercice === 'transition' && essai.frise ? demoDeFrise(essai, essai.frise) : null), [essai]);
@@ -251,8 +264,8 @@ export default function Bilan() {
       <div className="flex flex-col gap-3">
         <h1>Bilan introuvable</h1>
         <p className="text-sm text-muted-foreground">Cet essai n’est pas dans le journal.</p>
-        <Link to="/platines" className="lien w-fit">
-          Voir les exercices
+        <Link to={origine.vers} className="lien w-fit">
+          Retour : {origine.libelle}
         </Link>
       </div>
     );
@@ -269,16 +282,20 @@ export default function Bilan() {
   const descriptions: Record<string, { libelle: string; unite: string }> = DESCRIPTIONS_SEUILS[id];
   const derniers = memeNiveau.filter((e) => e.date <= essai.date).slice(-8);
   const mesures = essai.mesures.filter((m) => m.cle !== 'tolerance');
+  const raison = id === 'taper' ? raisonTaper(essai.mesures, essai.verdict, seuilsDe('taper', r.seuils)) : null;
+  // Venu d’une fiche leçon : cet essai compte-t-il pour elle (niveau conseillé atteint) ?
+  const compte = origine.lecon ? leconsDeLExercice(id, essai.niveau, OPTIONS_PARCOURS).includes(origine.lecon) : false;
+  const autresLecons = fiche.lecons.filter((l) => l !== origine.lecon);
 
   return (
     <div className="flex max-w-3xl flex-col gap-5">
       <header className="flex flex-col gap-1">
         <Link
-          to="/platines"
+          to={origine.vers}
           className="-ml-2 inline-flex h-9 w-fit items-center gap-1 rounded-md px-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground pointer-coarse:h-11"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
-          Platines
+          {origine.libelle}
         </Link>
         <h1>{fiche.titre}</h1>
         <p className="text-sm text-muted-foreground">
@@ -297,7 +314,28 @@ export default function Bilan() {
               ? `Record à ce niveau\u00a0: ${texteMesurePrincipale(id, meilleur.principal)}${meilleur.id === essai.id ? ' (cet essai).' : '.'}`
               : ''}
         </p>
+        {raison && (
+          <p className="basis-full text-sm" data-testid="raison">
+            {raison}
+          </p>
+        )}
       </section>
+
+      {origine.lecon && (
+        <section
+          aria-label={`Leçon ${origine.lecon}`}
+          data-testid="pour-la-lecon"
+          className={cn('rounded-xl border p-3 text-sm', essai.verdict === 'reussi' && compte ? 'border-success bg-success-soft' : 'bg-card')}
+        >
+          {essai.verdict === 'reussi' && compte
+            ? `Exercice réussi\u00a0: il compte pour la leçon ${origine.lecon}.`
+            : etatLecon?.exerciceBon
+              ? `L’exercice de la leçon ${origine.lecon} est déjà réussi\u00a0; cet essai n’y change rien.`
+              : compte
+                ? `Pour la leçon ${origine.lecon}, il faut un essai «\u00a0Réussi\u00a0» à ce niveau ou au-dessus. Recommencez quand vous voulez.`
+                : `Ce niveau est en dessous de celui conseillé pour la leçon ${origine.lecon}\u00a0: l’essai ne compte pas pour elle.`}
+        </section>
+      )}
 
       <section aria-labelledby="titre-mesures" className="flex flex-col gap-3">
         <h2 id="titre-mesures" className="sr-only">
@@ -368,22 +406,30 @@ export default function Bilan() {
       </section>
 
       <nav aria-label="Suite" className="flex flex-col gap-2">
+        {origine.lecon && (
+          <Button asChild>
+            <Link to={origine.vers}>
+              <BookOpen aria-hidden="true" />
+              Revenir à la leçon {origine.lecon}
+            </Link>
+          </Button>
+        )}
         <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
           <Button asChild variant="outline">
-            <Link to={lienExercice(id, essai.niveau, variante, undefined, true)}>
+            <Link to={lienExercice(id, essai.niveau, variante, undefined, true, depuis)}>
               <RotateCcw aria-hidden="true" />
               Recommencer
             </Link>
           </Button>
           {suivant ? (
-            <Button asChild>
-              <Link to={lienExercice(id, suivant, variante)}>
+            <Button asChild variant={origine.lecon ? 'outline' : 'default'}>
+              <Link to={lienExercice(id, suivant, variante, undefined, false, depuis)}>
                 Niveau {LIBELLES_NIVEAU[suivant].toLowerCase()}
                 <ChevronRight aria-hidden="true" />
               </Link>
             </Button>
           ) : (
-            <Button asChild>
+            <Button asChild variant={origine.lecon ? 'outline' : 'default'}>
               <Link to="/platines">
                 Autres exercices
                 <ChevronRight aria-hidden="true" />
@@ -392,12 +438,12 @@ export default function Bilan() {
           )}
         </div>
         <Button asChild variant="ghost" className="h-auto min-h-9 justify-start py-2 text-left whitespace-normal">
-          <Link to={lienExercice(id, essai.niveau, variante, essai.graine, true)}>
+          <Link to={lienExercice(id, essai.niveau, variante, essai.graine, true, depuis)}>
             <Repeat aria-hidden="true" />
             Rejouer cet essai (mêmes pistes, même départ)
           </Link>
         </Button>
-        {fiche.lecons.map((l) => (
+        {autresLecons.map((l) => (
           <Button key={l} asChild variant="ghost" className="h-auto min-h-9 justify-start py-2 text-left whitespace-normal">
             <Link to={`/lecons/${l}`}>
               <BookOpen aria-hidden="true" />

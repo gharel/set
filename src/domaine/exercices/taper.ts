@@ -59,7 +59,7 @@ export function noterTaper(entree: EntreeTaper, niveau: Niveau, seuils: Seuils<'
   const regularite = ecartType(ecarts);
 
   let verdict: Verdict = 'retravailler';
-  if (ecarts.length && ecart <= seuils.reussiMs && fautes === 0) verdict = 'reussi';
+  if (ecarts.length && ecart <= seuils.reussiMs && rates === 0 && oublies + enTrop <= seuils.fautesReussi) verdict = 'reussi';
   else if (ecarts.length && ecart <= seuils.presqueMs && fautes <= seuils.fautesPresque) verdict = 'presque';
 
   const ms = (v: number) => avecUnite(Math.abs(v), 'ms');
@@ -113,4 +113,33 @@ export function noterTaper(entree: EntreeTaper, niveau: Niveau, seuils: Seuils<'
   );
 
   return { mesures, verdict, principal: arrondir(ecart, 1) };
+}
+
+/**
+ * « Réussi » : écart moyen sous le seuil, aucun tap hors du 1 (moyen et difficile), et au plus `fautesReussi` temps
+ * oubliés ou taps en trop.
+ * Pourquoi un essai n’est pas « réussi », en une phrase, à partir de ses mesures : l’écart moyen, les taps ratés,
+ * oubliés ou en trop. Null si l’essai est réussi ou si les mesures manquent.
+ */
+export function raisonTaper(
+  mesures: readonly { cle: string; valeur: number }[],
+  verdict: Verdict,
+  seuils: Seuils<'taper'> = seuilsParDefaut('taper'),
+): string | null {
+  if (verdict === 'reussi') return null;
+  const v = (cle: string) => mesures.find((m) => m.cle === cle)?.valeur ?? 0;
+  const ecart = v('ecart');
+  const oublisEtEnTrop = v('oublies') + v('enTrop');
+  const raisons: string[] = [];
+  if (ecart > seuils.reussiMs) raisons.push(`l’écart moyen (${avecUnite(ecart, 'ms', 1, { sansZerosInutiles: true })}) dépasse ${avecUnite(seuils.reussiMs, 'ms')}`);
+  if (v('rates')) raisons.push(`${quantite(v('rates'), 'tap')} sur un autre temps que le 1`);
+  if (oublisEtEnTrop > seuils.fautesReussi) {
+    const detail = [
+      v('oublies') ? (v('oublies') >= 2 ? `${quantite(v('oublies'), 'temps', 'temps')} oubliés` : '1 temps oublié') : '',
+      v('enTrop') ? quantite(v('enTrop'), 'tap en trop', 'taps en trop') : '',
+    ].filter(Boolean);
+    raisons.push(`${detail.join(' et ')}, pour ${seuils.fautesReussi} admis au plus`);
+  }
+  if (!raisons.length) return null;
+  return fr(`Pas encore réussi : ${raisons.join(' ; ')}.`);
 }

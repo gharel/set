@@ -18,7 +18,9 @@ export const SEUILS_DEFAUT = {
   taper: {
     reussiMs: 25,
     presqueMs: 50,
-    /** Choix ajouté : taps ratés, oubliés ou en trop admis pour « presque » (aucun pour « réussi »). */
+    /** Choix ajouté (0.3.0) : temps oubliés ou taps en trop admis pour « réussi » (jamais de tap hors du 1). Un oubli ne fait plus échouer un essai juste. */
+    fautesReussi: 1,
+    /** Choix ajouté : taps ratés, oubliés ou en trop admis pour « presque ». */
     fautesPresque: 2,
   },
   phrases: {
@@ -94,6 +96,7 @@ export const DESCRIPTIONS_SEUILS: { [I in IdExercice]: Record<keyof Seuils<I>, D
   taper: {
     reussiMs: { libelle: fr('Réussi si l’écart moyen est au plus de'), unite: 'ms', min: 5, max: 100, pas: 1 },
     presqueMs: { libelle: fr('Presque si l’écart moyen est au plus de'), unite: 'ms', min: 10, max: 200, pas: 1 },
+    fautesReussi: { libelle: fr('Temps oubliés ou taps en trop admis pour « réussi »'), unite: 'taps', min: 0, max: 8, pas: 1 },
     fautesPresque: { libelle: fr('Taps ratés, oubliés ou en trop admis pour « presque »'), unite: 'taps', min: 0, max: 8, pas: 1 },
   },
   phrases: {

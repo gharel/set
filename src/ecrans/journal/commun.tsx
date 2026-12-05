@@ -147,7 +147,7 @@ export function ATravailler({ notes }: { notes: Mix['notes'] }) {
               {p.exercice && (
                 <>
                   {', exercice '}
-                  <Link to={lienExercice(p.exercice)} className="lien">
+                  <Link to={lienExercice(p.exercice, undefined, undefined, '/journal')} className="lien">
                     {CATALOGUE[p.exercice].titre}
                   </Link>
                 </>

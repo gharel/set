@@ -63,7 +63,7 @@ function decrireEtape(e: EtapeSeance, logiciel: Logiciel | null): { titre: strin
   const variante = e.variante ? LIBELLES_VARIANTE[e.variante as VarianteTransition] : '';
   const minutes = avecUnite(e.dureeMin, 'min');
   const joindre = (...parts: string[]) => fr(parts.filter(Boolean).join(' · '));
-  const versExercice = e.exercice ? lienExercice(e.exercice, e.niveau, e.variante) : '/platines';
+  const versExercice = e.exercice ? lienExercice(e.exercice, e.niveau, e.variante, '/') : '/platines';
   switch (e.type) {
     case 'echauffement':
       return { titre: fr(CATALOGUE[e.exercice!].titre), sous: joindre('Échauffer l’oreille', niveau, minutes), vers: versExercice };
@@ -329,7 +329,7 @@ function DernierResultatCarte({ essais, maintenant }: { essais: Essai[]; mainten
       <Mesure valeur={avecUnite(e.principal, p.unite, p.decimales)} nom={p.libelle} />
       {e.id !== undefined && (
         <Button asChild variant="outline" className="w-full">
-          <Link to={`/bilan/${e.id}`}>Voir le bilan</Link>
+          <Link to={`/bilan/${e.id}?depuis=/`}>Voir le bilan</Link>
         </Button>
       )}
     </Carte>

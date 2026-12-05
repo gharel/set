@@ -1,6 +1,6 @@
 # 004 : exercices notés
 
-Statut : codée (version 0.2.0, 5 décembre 2026 : introduction, exemple, échauffement et décompte ajoutés après le premier essai réel).
+Statut : codée (version 0.2.0, 5 décembre 2026 : introduction, exemple, échauffement et décompte ajoutés après le premier essai réel ; version 0.3.0 : retours selon l’écran d’origine, un oubli admis dans « Taper les temps »).
 
 ## Besoin
 S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et savoir objectivement où l’on en est : un écart en millisecondes, en BPM ou en décibels, pas une note flatteuse.
@@ -13,6 +13,7 @@ S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et sav
   - L’exemple montre le geste lui-même pour « Taper les temps » et « Repérer les phrases » : un clic là où il faut taper. Pour les autres exercices, c’est la démonstration de la leçon liée.
   - « Recommencer » et « Rejouer cet essai », depuis le bilan, sautent cette introduction ; « Revoir les étapes et l’exemple » la rouvre.
 - **Recommencer** : pendant l’essai, un bouton relance l’essai depuis le début sans le noter (essai abandonné).
+- **Retours selon l’origine** : l’exercice garde l’écran d’où il a été lancé (fiche leçon, parcours, platines, journal, progrès ; paramètre `depuis`). « Quitter » et le lien de retour du bilan y ramènent, et le nomment (« Leçon 1.1 »). Recommencer, Rejouer et Niveau suivant gardent cette origine. Lancé d’une fiche leçon, le bilan dit si l’essai compte pour la leçon et propose « Revenir à la leçon » en premier. Sans origine connue, retour aux platines.
 - **Niveaux** : ils changent l’écart de départ, les aides visuelles (formes d’onde, grille, BPM) et les commandes permises (sync toujours interdit, sauf en facile de « Caler le tempo » pour comparer).
 - **Bilan** : les mesures, leur sens (« 6 ms : calé, on n’entend qu’un seul kick »), un verdict parmi **calé ou réussi / presque / à retravailler**, le record, la leçon liée, « Recommencer » et « Niveau suivant ».
 - **Seuils** : ce sont des choix de Set, affichés comme tels (« seuils de l’appli ») et réglables dans Réglages ; valeurs par défaut ci-dessous.
@@ -26,7 +27,7 @@ S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et sav
 - Une piste joue. **Échauffement** de 3 mesures (environ 5 s) : on tape déjà, chaque appui reçoit un retour (« Pile », « En avance de 40 ms », « En retard de 30 ms », « Ce n’est pas le 1 ») et rien ne compte. **Décompte** d’une mesure : 4, 3, 2, 1 en grand, un clic par temps. Puis **4 mesures notées** : taper sur chaque temps (16 taps), ou seulement sur le 1 en moyen, ou sur le 1 sans repères de phrase en difficile.
 - Les quatre cases des temps s’allument pendant l’échauffement et le décompte. En facile, elles restent visibles pendant les taps notés, avec le retour sur chaque appui. En moyen et difficile, il n’y a plus de retour avant le bilan.
 - Mesures : écart moyen absolu au temps le plus proche (ms), régularité (écart type), taps hors du bon temps (en moyen et difficile, un tap sur un autre temps que le 1 compte comme raté).
-- Seuils : réussi ≤ 25 ms, presque ≤ 50 ms.
+- Seuils : réussi ≤ 25 ms avec au plus 1 temps oublié ou tap en trop, et aucun tap hors du 1 ; presque ≤ 50 ms avec au plus 2 fautes. Le bilan dit en une phrase pourquoi un essai n’est pas réussi (« Pas encore réussi : 2 temps oubliés, pour 1 admis au plus. »).
 
 **2. Repérer les phrases** (lot 1, leçon 1.5)
 - La piste démarre à un endroit tiré au hasard (jamais sur un début de phrase) ; toucher « Nouvelle phrase » au début de chacune des 4 phrases suivantes.

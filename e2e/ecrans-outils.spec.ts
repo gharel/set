@@ -1,33 +1,11 @@
 // Outils (spec 005, 006, 007) : roue, calculateur, compteur, préparer un set, correspondances, lexique.
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { choisir, ouvrir as ouvrirRoute, profilPret, sansDefilementHorizontal, sansViolation } from './commun';
 
-/** Premier lancement déjà fait : pose les réglages dans la base, puis recharge l’appli. */
-async function profilPret(page: Page) {
-  await page.goto('./');
-  // La base est créée par l’appli à son ouverture : on attend le premier lancement avant d’y écrire.
-  await expect(page.getByRole('heading', { name: 'Votre logiciel' })).toBeVisible();
-  await page.evaluate(
-    () =>
-      new Promise<void>((ok, ko) => {
-        const r = indexedDB.open('set');
-        r.onerror = () => ko(r.error);
-        r.onsuccess = () => {
-          const db = r.result;
-          if (!db.objectStoreNames.contains('reglages')) {
-            db.close();
-            return ok();
-          }
-          const t = db.transaction('reglages', 'readwrite');
-          t.objectStore('reglages').put({ id: 'reglages', premierLancementFait: true, logiciel: 'rekordbox', materiel: 'sans', depart: 'jamais' });
-          t.oncomplete = () => {
-            db.close();
-            ok();
-          };
-        };
-      }),
-  );
+async function ouvrir(page: Page, route: string) {
+  await profilPret(page);
+  await ouvrirRoute(page, route);
 }
 
 /** Un set de six morceaux, posé directement dans la base ; renvoie son identifiant. */
@@ -62,23 +40,6 @@ async function poserSet(page: Page): Promise<number> {
       }),
     set,
   );
-}
-
-async function ouvrir(page: Page, route: string) {
-  await profilPret(page);
-  await page.goto('./#' + route);
-  await page.reload();
-  await expect(page.locator('h1').first()).toBeVisible();
-}
-
-async function sansDefilementHorizontal(page: Page) {
-  const large = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(large, 'défilement horizontal').toBeLessThanOrEqual(0);
-}
-
-async function sansViolation(page: Page) {
-  const axe = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').analyze();
-  expect(axe.violations.map((v) => `${v.id} (${v.nodes.length}) ${v.nodes[0]?.target}`)).toEqual([]);
 }
 
 const XML_REKORDBOX = `<?xml version="1.0" encoding="UTF-8"?>
@@ -117,9 +78,9 @@ test('roue : une case choisie allume ses compatibles, dans la notation choisie',
   await expect(page.getByRole('button', { name: /^10A, si mineur/ })).toHaveAttribute('aria-pressed', 'true');
 
   // Notation Open Key : 10A s’écrit 3m.
-  await page.getByRole('radio', { name: 'Open Key' }).click();
+  await choisir(page, 'Open Key');
   await expect(page.getByRole('button', { name: /^3m, si mineur/ })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('radio', { name: '1A-12B' }).click();
+  await choisir(page, '1A-12B');
 
   // Deux morceaux.
   await page.getByLabel('Tonalité', { exact: true }).first().fill('8A');

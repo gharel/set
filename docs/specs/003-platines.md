@@ -1,6 +1,6 @@
 # 003 : platines d’entraînement
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Avoir sous la main deux platines et une mixette qui se comportent comme celles de Serato DJ et de rekordbox, pour s’entraîner sans matériel, au clavier, à la souris ou au doigt.

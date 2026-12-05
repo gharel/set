@@ -6,7 +6,6 @@ import { ChevronRight, Info } from 'lucide-react';
 import { reglerUn, useReglages } from '@/app/reglages';
 import type { Depart, Logiciel, Materiel, Notation } from '@/domaine/types';
 import { PLAGES_PITCH } from '@/domaine/tempo';
-import { MENTION_SEUILS } from '@/domaine/exercices/seuils';
 import { ESPACE_INSECABLE, fr, pourcent } from '@/domaine/format';
 import { Input } from '@/components/ui/input';
 import { Carte, EnTete, Note } from '@/ecrans/commun/ui';
@@ -174,6 +173,20 @@ export default function Reglages() {
         )}
         <Curseur libelle="Volume master" min={0} max={1} pas={0.05} valeur={r.volumeMaster} onChange={(v) => void reglerUn('volumeMaster', v)} texte={p} />
         <ChoixSegmente
+          legende="Courbe du crossfader"
+          options={[
+            { v: 'douce' as const, nom: 'Douce' },
+            { v: 'franche' as const, nom: 'Franche' },
+          ]}
+          valeur={r.courbeCrossfader}
+          onChange={(v) => void reglerUn('courbeCrossfader', v)}
+          aide={
+            r.courbeCrossfader === 'franche'
+              ? 'Les deux platines restent pleines jusqu’au bout de la course : pour les coupes nettes.'
+              : 'Le son passe en douceur d’une platine à l’autre, sans creux au milieu : pour les transitions longues.'
+          }
+        />
+        <ChoixSegmente
           legende="Plage du pitch par défaut"
           options={PLAGES_PITCH.map((v) => ({ v, nom: `±${v}${ESPACE_INSECABLE}%` }))}
           valeur={r.plagePitch}
@@ -197,7 +210,7 @@ export default function Reglages() {
       </Carte>
 
       <Carte id="seuils" titre="Seuils des exercices" className="scroll-mt-20">
-        <Note className="text-sm">{MENTION_SEUILS}</Note>
+        <Note className="text-sm">{fr('Seuils de l’appli : ce sont des choix de Set, pas des valeurs scientifiques. Changez-les ici selon votre niveau.')}</Note>
         <Seuils seuils={r.seuils} />
       </Carte>
 

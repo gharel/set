@@ -9,6 +9,7 @@ Application : https://gharel.github.io/set/
 - Produit : [docs/PLAN.md](docs/PLAN.md) et [docs/specs/](docs/specs/)
 - Faits vérifiés sur Serato DJ et rekordbox : [docs/LOGICIELS.md](docs/LOGICIELS.md)
 - Benchmark : [docs/BENCHMARK.md](docs/BENCHMARK.md)
+- Versions : [CHANGELOG.md](CHANGELOG.md)
 - Consignes de développement : [AGENTS.md](AGENTS.md)
 
 La musique des platines est générée dans le navigateur (Web Audio) : aucun morceau ni échantillon sous droits. Set n’est lié ni à Serato ni à AlphaTheta ; Serato DJ et rekordbox sont des marques de leurs propriétaires.

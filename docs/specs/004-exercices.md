@@ -1,6 +1,6 @@
 # 004 : exercices notés
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et savoir objectivement où l’on en est : un écart en millisecondes, en BPM ou en décibels, pas une note flatteuse.

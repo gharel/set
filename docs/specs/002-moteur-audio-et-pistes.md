@@ -1,6 +1,6 @@
 # 002 : moteur audio et pistes générées
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026). Pas encore vérifiée à l’oreille sur des enceintes ou un casque.
 
 ## Besoin
 Entendre et mixer de la house et de l’électro crédibles sans télécharger de morceaux, hors ligne, sur un ordinateur comme sur un téléphone, avec un tempo assez stable pour mesurer un calage à la milliseconde.

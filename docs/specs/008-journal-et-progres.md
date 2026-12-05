@@ -1,6 +1,6 @@
 # 008 : journal et progrès
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Garder la trace de ce qu’on a travaillé, dans Set et dans son logiciel, s’écouter avec méthode, et voir sur plusieurs semaines que l’oreille et les mains progressent.

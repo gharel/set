@@ -1,6 +1,6 @@
 # 009 : premier lancement, réglages, données, installation
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Que l’appli parte du bon endroit (son logiciel, son matériel, son niveau), qu’on puisse régler le son et l’affichage, que les données ne se perdent pas et que tout marche hors ligne.

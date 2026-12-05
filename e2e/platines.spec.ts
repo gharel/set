@@ -2,7 +2,7 @@
 // Les essais sont menés jusqu’au bilan par le crochet de test `?e2e=1` (window.__setExercice.terminer), absent de
 // l’interface ; « Compatible ou pas ? » et « Qui va plus vite ? » sont aussi joués entièrement au clavier.
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { profilPret, sansDefilementHorizontal, sansViolation } from './commun';
 
 test.use({
   launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
@@ -21,37 +21,6 @@ const EXERCICES: { id: string; titre: RegExp; variante?: string }[] = [
   { id: 'transition', titre: /Transition complète/, variante: 'longue' },
 ];
 
-/** Premier lancement déjà fait : l’appli crée sa base, on y pose les réglages, puis on recharge. */
-async function profilPret(page: Page) {
-  await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Votre logiciel' })).toBeVisible();
-  await page.evaluate(
-    () =>
-      new Promise<void>((ok, ko) => {
-        const r = indexedDB.open('set');
-        r.onerror = () => ko(r.error);
-        r.onsuccess = () => {
-          const db = r.result;
-          const t = db.transaction('reglages', 'readwrite');
-          t.objectStore('reglages').put({
-            id: 'reglages',
-            premierLancementFait: true,
-            logiciel: 'rekordbox',
-            materiel: 'sans',
-            depart: 'jamais',
-          });
-          t.oncomplete = () => {
-            db.close();
-            ok();
-          };
-          t.onerror = () => ko(t.error);
-        };
-      }),
-  );
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: 'Parcours' })).toBeVisible();
-}
-
 async function nombreEssais(page: Page): Promise<number> {
   return page.evaluate(
     () =>
@@ -69,18 +38,6 @@ async function nombreEssais(page: Page): Promise<number> {
         };
       }),
   );
-}
-
-async function sansDefilementHorizontal(page: Page, ou: string) {
-  const large = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(large, `défilement horizontal : ${ou}`).toBeLessThanOrEqual(0);
-}
-
-async function sansViolation(page: Page, ou: string) {
-  // Pointeur hors de tout bouton : l’état de survol (fond plus clair) n’est pas celui que l’on mesure.
-  await page.mouse.move(0, 0);
-  const axe = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').analyze();
-  expect(axe.violations.map((v) => `${ou} : ${v.id} : ${v.nodes.map((n) => `${n.html.slice(0, 160)} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
 }
 
 /** Platines ouvertes, son activé, deux pistes chargées. */

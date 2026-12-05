@@ -1,6 +1,6 @@
 // Coque, premier lancement, affichage et hors ligne (spec 009, AGENTS.md) : sur la construction publiée.
-import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { profilPret, sansDefilementHorizontal, sansViolation } from './commun';
 
 const ROUTES = [
   '/',
@@ -24,36 +24,6 @@ const ROUTES = [
   '/a-propos',
   '/piste/7',
 ];
-
-/** Premier lancement déjà fait : pose les réglages dans la base avant d’ouvrir l’appli. */
-async function profilPret(page: Page) {
-  await page.goto('./');
-  await page.evaluate(
-    () =>
-      new Promise<void>((ok, ko) => {
-        const r = indexedDB.open('set');
-        r.onerror = () => ko(r.error);
-        r.onsuccess = () => {
-          const db = r.result;
-          if (!db.objectStoreNames.contains('reglages')) {
-            db.close();
-            return ok();
-          }
-          const t = db.transaction('reglages', 'readwrite');
-          t.objectStore('reglages').put({ id: 'reglages', premierLancementFait: true, logiciel: 'rekordbox', materiel: 'sans', depart: 'jamais' });
-          t.oncomplete = () => {
-            db.close();
-            ok();
-          };
-        };
-      }),
-  );
-}
-
-async function sansDefilementHorizontal(page: Page) {
-  const large = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(large, 'défilement horizontal').toBeLessThanOrEqual(0);
-}
 
 test('premier lancement : « Passer » partout mène à la leçon 1.1', async ({ page }) => {
   await page.goto('./');
@@ -80,10 +50,10 @@ for (const mode of ['light', 'dark'] as const) {
     await profilPret(page);
     for (const route of ROUTES) {
       await page.goto('./#' + route);
-      await expect(page.locator('main h1, [role="main"] h1, h1').first()).toBeVisible();
-      await sansDefilementHorizontal(page);
-      const axe = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').analyze();
-      expect(axe.violations.map((v) => `${route} : ${v.id} (${v.nodes.length})`)).toEqual([]);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1')).toBeVisible();
+      await sansDefilementHorizontal(page, route);
+      await sansViolation(page, route);
     }
   });
 }

@@ -79,7 +79,7 @@ describe('ordre proposé', () => {
   ];
 
   it('stable, jamais plus coûteuse que l’ordre de départ', () => {
-    for (const courbe of ['montee', 'plateau', 'montee-descente'] as const) {
+    for (const courbe of ['montee', 'plateau', 'montee-descente', 'libre'] as const) {
       const p = proposerOrdre(morceaux, courbe);
       expect(proposerOrdre(morceaux, courbe)).toEqual(p);
       expect([...p.ordre].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
@@ -107,6 +107,7 @@ describe('ordre proposé', () => {
     expect(cibleEnergie('montee', 0, 5, 2, 10)).toBe(2);
     expect(cibleEnergie('montee', 4, 5, 2, 10)).toBe(10);
     expect(cibleEnergie('plateau', 2, 5, 2, 10)).toBeNull();
+    expect(cibleEnergie('libre', 2, 5, 2, 10)).toBeNull();
     expect(cibleEnergie('montee-descente', 7, 11, 2, 10)).toBeCloseTo(10, 9);
     expect(cibleEnergie('montee-descente', 10, 11, 2, 10)).toBeCloseTo(6, 9);
   });

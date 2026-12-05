@@ -20,7 +20,7 @@ export const RAISONS: Record<Fonction, string> = {
 
 export type ReglagesEssai = Pick<
   Reglages,
-  'notation' | 'latenceMs' | 'seuils' | 'plagePitch' | 'forceNudge' | 'reperesPhrase' | 'modeCasque' | 'melangeCue' | 'volumeMaster'
+  'notation' | 'latenceMs' | 'seuils' | 'plagePitch' | 'forceNudge' | 'reperesPhrase' | 'modeCasque' | 'melangeCue' | 'volumeMaster' | 'courbeCrossfader'
 >;
 
 export interface PropsDeroule {
@@ -110,6 +110,7 @@ export function usePreparation(config: ConfigEssai, reglages: ReglagesEssai, reg
     moteur.modeCasque(r.modeCasque);
     moteur.melangeCue(r.melangeCue);
     moteur.volumeMaster(r.volumeMaster);
+    moteur.courbeCrossfader(r.courbeCrossfader);
 
     const chargements: Promise<unknown>[] = [];
     for (const v of VOIES) {
@@ -243,7 +244,7 @@ export function BandeauEssai({
     <section aria-label="Déroulé de l’essai" className={cn('flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-sm sm:p-4', className)}>
       {etape === 'pret' ? (
         <div className="flex flex-wrap items-center gap-3">
-          <div className="min-w-0 flex-1 text-sm">
+          <div className="min-w-0 flex-1 basis-48 text-sm">
             {avant}
             <p className="text-muted-foreground">
               {erreur

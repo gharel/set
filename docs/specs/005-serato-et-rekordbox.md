@@ -1,6 +1,6 @@
 # 005 : Serato DJ et rekordbox
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Retrouver dans son propre logiciel chaque geste appris dans Set : où est le bouton, comment il s’appelle, quelle touche, ce que permet la version gratuite et ce qu’il faut sans contrôleur.

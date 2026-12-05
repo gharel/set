@@ -51,7 +51,8 @@ function useMixLibre() {
     moteur.modeCasque(r.modeCasque);
     moteur.melangeCue(r.melangeCue);
     moteur.volumeMaster(r.volumeMaster);
-  }, [r.pret, r.plagePitch, r.forceNudge, r.reperesPhrase, r.modeCasque, r.melangeCue, r.volumeMaster]);
+    moteur.courbeCrossfader(r.courbeCrossfader);
+  }, [r.pret, r.plagePitch, r.forceNudge, r.reperesPhrase, r.modeCasque, r.melangeCue, r.volumeMaster, r.courbeCrossfader]);
 
   useEffect(() => {
     const etat = useMoteur.getState().platines;

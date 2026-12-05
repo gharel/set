@@ -1,6 +1,6 @@
 # 006 : roue harmonique, calculateur, compteur
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Avoir sous la main, pendant qu’on mixe dans son logiciel, les petits outils qui répondent à « ces deux morceaux vont-ils ensemble ? », « de combien dois-je pitcher ? », « où en suis-je dans la phrase ? ».

@@ -1,6 +1,6 @@
 # 007 : préparer un set
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Avant de jouer, choisir un ordre de morceaux qui s’enchaînent bien (tempo, tonalité, énergie), repérer les enchaînements risqués, et retrouver cet ordre dans son logiciel.

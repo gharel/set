@@ -1,6 +1,7 @@
 // Petits graphiques accessibles (spec 008) : SVG avec titre et description, légende en HTML, tableau des valeurs
 // dépliable. Couleurs en jetons (clair et sombre), aucune bibliothèque.
 import { useId, type ReactNode } from 'react';
+import { ESPACE_INSECABLE } from '@/domaine/format';
 import { cn } from '@/lib/utils';
 
 const LARGEUR = 320;
@@ -167,7 +168,10 @@ export function GraphiqueCourbe({
   const marge = 10;
   const haut = 8;
   const bas = hauteur - 8;
-  const x = (i: number) => (n <= 1 ? LARGEUR / 2 : marge + (i * (LARGEUR - 2 * marge)) / (n - 1));
+  // Une seule série : ses valeurs extrêmes s’écrivent à gauche (axe des ordonnées). Plusieurs échelles : la légende suffit.
+  const axe = series.length === 1 && series[0].valeurs.some((v) => v !== null);
+  const gauche = axe ? 44 : 0;
+  const x = (i: number) => (n <= 1 ? gauche + (LARGEUR - gauche) / 2 : gauche + marge + (i * (LARGEUR - gauche - 2 * marge)) / (n - 1));
   const toutes = series.flatMap((s) => s.valeurs.filter((v): v is number => v !== null));
   const echelle = (s: Serie) => {
     const vals = s.valeurs.filter((v): v is number => v !== null);
@@ -184,15 +188,20 @@ export function GraphiqueCourbe({
       <svg viewBox={`0 0 ${LARGEUR} ${hauteur}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className="h-auto w-full overflow-visible">
         <title id={`${id}-t`}>{titre}</title>
         <desc id={`${id}-d`}>{description}</desc>
-        <line x1="0" x2={LARGEUR} y1={bas} y2={bas} className="stroke-border" />
+        <line x1={gauche} x2={LARGEUR} y1={bas} y2={bas} className="stroke-border" />
+        {axe && (
+          <g aria-hidden="true" className="fill-muted-foreground text-[10px] tabular-nums">
+            <text x={gauche - 6} y={haut + 4} textAnchor="end">
+              {series[0].texte(echelle(series[0]).max)}
+            </text>
+            <text x={gauche - 6} y={bas} textAnchor="end">
+              {series[0].texte(echelle(series[0]).min)}
+            </text>
+          </g>
+        )}
         {series[0] &&
           reperes.map((r) => (
-            <g key={r.nom}>
-              <line x1="0" x2={LARGEUR} y1={y(r.valeur, series[0])} y2={y(r.valeur, series[0])} className="stroke-muted-foreground" strokeDasharray="3 3" />
-              <text x={LARGEUR} y={y(r.valeur, series[0]) - 3} textAnchor="end" className="fill-muted-foreground text-[10px]">
-                {r.nom}
-              </text>
-            </g>
+            <line key={r.nom} x1={gauche} x2={LARGEUR} y1={y(r.valeur, series[0])} y2={y(r.valeur, series[0])} className="stroke-muted-foreground" strokeDasharray="3 3" />
           ))}
         {series.map((s) => {
           const points = s.valeurs.map((v, i) => (v === null ? null : ([x(i), y(v, s)] as const))).filter((p): p is readonly [number, number] => p !== null);
@@ -213,16 +222,27 @@ export function GraphiqueCourbe({
           );
         })}
       </svg>
-      {series.length > 1 && (
+      {(series.length > 1 || (series[0] && reperes.length > 0)) && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          {series.map((s) => (
-            <li key={s.nom} className="flex items-center gap-1.5">
-              <svg width="20" height="8" aria-hidden="true" className="shrink-0">
-                <line x1="0" x2="20" y1="4" y2="4" stroke={s.couleur} strokeWidth="2" strokeDasharray={s.pointille ? '4 3' : undefined} />
-              </svg>
-              {s.nom}
-            </li>
-          ))}
+          {series.length > 1 &&
+            series.map((s) => (
+              <li key={s.nom} className="flex items-center gap-1.5">
+                <svg width="20" height="8" aria-hidden="true" className="shrink-0">
+                  <line x1="0" x2="20" y1="4" y2="4" stroke={s.couleur} strokeWidth="2" strokeDasharray={s.pointille ? '4 3' : undefined} />
+                </svg>
+                {s.nom}
+              </li>
+            ))}
+          {series[0] &&
+            reperes.map((r) => (
+              <li key={r.nom} className="flex items-center gap-1.5">
+                <svg width="20" height="8" aria-hidden="true" className="shrink-0">
+                  <line x1="0" x2="20" y1="4" y2="4" className="stroke-muted-foreground" strokeDasharray="3 3" />
+                </svg>
+                {r.nom}
+                {ESPACE_INSECABLE}: {series[0].texte(r.valeur)}
+              </li>
+            ))}
         </ul>
       )}
       <TableauValeurs

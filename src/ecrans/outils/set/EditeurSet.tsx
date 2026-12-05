@@ -47,7 +47,7 @@ function Courbes({ morceaux, courbe }: { morceaux: Morceau[]; courbe: Courbe }) 
   const energies = morceaux.map((m) => m.energie);
   const eMin = Math.min(...energies);
   const eMax = Math.max(...energies);
-  const cible = courbe === 'plateau' ? null : morceaux.map((_, i) => cibleEnergie(courbe, i, n, eMin, eMax));
+  const cible = courbe === 'plateau' || courbe === 'libre' ? null : morceaux.map((_, i) => cibleEnergie(courbe, i, n, eMin, eMax));
   const bpmTexte = (v: number) => avecUnite(v, 'BPM', 2, { sansZerosInutiles: true });
   const tempoMin = connus.length ? Math.min(...connus) : 0;
   const tempoMax = connus.length ? Math.max(...connus) : 0;
@@ -192,7 +192,8 @@ export function EditeurSet({ set }: { set: SetPrepare & { id: number } }) {
   const naviguer = useNavigate();
   const { notation } = useReglages();
   const [nom, setNom] = useState(set.nom);
-  const [debut, setDebut] = useState('');
+  const [debut, setDebut] = useState(set.heureDebut ?? '');
+  const [visee, setVisee] = useState(set.dureeViseeMin ? String(set.dureeViseeMin) : '');
   const [premierEpingle, setPremierEpingle] = useState(false);
   const [proposition, setProposition] = useState<PropositionOrdre | null>(null);
   const [formulaire, setFormulaire] = useState<{ index: number | null } | null>(null);
@@ -204,6 +205,8 @@ export function EditeurSet({ set }: { set: SetPrepare & { id: number } }) {
   const enchainements = verifierSet(morceaux, notation);
   const total = dureeTotale(morceaux);
   const instantDebut = lireHeure(debut, maintenant);
+  const viseeMin = Number(visee) > 0 ? Math.round(Number(visee)) : null;
+  const ecartVisee = viseeMin !== null && total > 0 ? Math.round(total / 60 - viseeMin) : null;
 
   function enregistrer(modif: Partial<SetPrepare>) {
     setProposition(null);
@@ -305,12 +308,47 @@ export function EditeurSet({ set }: { set: SetPrepare & { id: number } }) {
             <div className="grid grid-cols-2 gap-3">
               <div className="flex min-w-0 flex-col gap-2">
                 <Label htmlFor={`${id}-debut`}>Heure de début</Label>
-                <Input id={`${id}-debut`} type="time" value={debut} onChange={(e) => setDebut(e.target.value)} />
+                <Input
+                  id={`${id}-debut`}
+                  type="time"
+                  value={debut}
+                  onChange={(e) => {
+                    setDebut(e.target.value);
+                    enregistrer({ heureDebut: e.target.value || undefined });
+                  }}
+                />
               </div>
-              <div className="flex min-w-0 flex-col justify-end gap-0.5 pb-1">
-                <span className="text-xs text-muted-foreground">Durée totale</span>
-                <span className="text-sm font-semibold tabular-nums">{total > 0 ? duree(total) : '–'}</span>
+              <div className="flex min-w-0 flex-col gap-2">
+                <Label htmlFor={`${id}-visee`}>Durée visée (min)</Label>
+                <Input
+                  id={`${id}-visee`}
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={720}
+                  placeholder="Facultative"
+                  value={visee}
+                  onChange={(e) => {
+                    setVisee(e.target.value);
+                    const n = Math.round(Number(e.target.value));
+                    enregistrer({ dureeViseeMin: n > 0 ? n : undefined });
+                  }}
+                />
               </div>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <span className="text-xs text-muted-foreground">Durée totale</span>
+              <span className="text-sm font-semibold tabular-nums">
+                {total > 0 ? duree(total) : '–'}
+                {viseeMin !== null && <span className="font-normal text-muted-foreground">{fr(` (visée : ${duree(viseeMin * 60)})`)}</span>}
+              </span>
+              {ecartVisee !== null && ecartVisee !== 0 && (
+                <span className="text-sm">
+                  {ecartVisee < 0
+                    ? fr(`Il manque environ ${avecUnite(-ecartVisee, 'min')} de musique.`)
+                    : fr(`Environ ${avecUnite(ecartVisee, 'min')} de trop.`)}
+                </span>
+              )}
             </div>
             <p className="text-sm" aria-live="polite">
               {instantDebut !== null && total > 0

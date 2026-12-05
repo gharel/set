@@ -1,46 +1,13 @@
 // Écrans du parcours, des outils, du journal et des réglages (specs 001, 005 à 009) : sur la construction publiée.
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { choisir, profilPret, sansDefilementHorizontal } from './commun';
 
 /** Bonnes réponses du quiz d’une leçon, relues dans son fichier de contenu (dans l’ordre des questions). */
 function bonnesReponses(fichier: string): number[][] {
   const texte = readFileSync(new URL(`../src/contenu/lecons/${fichier}.ts`, import.meta.url), 'utf-8');
   const quiz = texte.slice(texte.indexOf('quiz:'), texte.indexOf('erreurs:'));
   return [...quiz.matchAll(/bonnes: \[([\d, ]*)\]/g)].map((m) => m[1].split(',').map((n) => Number(n.trim())));
-}
-
-/**
- * Premier lancement déjà fait : attend que l’appli ait créé sa base (écran « Votre logiciel »), y pose les réglages,
- * puis recharge pour que l’appli les lise.
- */
-async function profilPret(page: Page, logiciel = 'rekordbox') {
-  await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Votre logiciel' })).toBeVisible();
-  await page.evaluate(
-    (logiciel) =>
-      new Promise<void>((ok, ko) => {
-        const r = indexedDB.open('set');
-        r.onerror = () => ko(r.error);
-        r.onsuccess = () => {
-          const db = r.result;
-          const t = db.transaction('reglages', 'readwrite');
-          t.objectStore('reglages').put({ id: 'reglages', premierLancementFait: true, logiciel, materiel: 'sans', depart: 'jamais' });
-          t.oncomplete = () => {
-            db.close();
-            ok();
-          };
-          t.onerror = () => ko(t.error);
-        };
-      }),
-    logiciel,
-  );
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: 'Parcours' })).toBeVisible();
-}
-
-async function sansDefilementHorizontal(page: Page) {
-  const large = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(large, 'défilement horizontal').toBeLessThanOrEqual(0);
 }
 
 test.describe('leçons', () => {
@@ -110,7 +77,7 @@ test.describe('leçons', () => {
     await page.goto('./#/');
     await expect(page.getByRole('heading', { level: 1, name: 'Parcours' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Commencer la leçon' })).toHaveAttribute('href', '#/lecons/1.1');
-    await page.getByRole('radio', { name: /15/ }).click();
+    await choisir(page, /^15/);
     const seance = page.getByRole('region', { name: 'Séance du jour' });
     await expect(seance.locator('ol > li')).toHaveCount(3);
     await seance.getByRole('button', { name: 'Démarrer la séance' }).click();

@@ -7,8 +7,8 @@ import { pitchPour } from './tempo';
 import { fr, minutage, nombre, pourcent } from './format';
 
 export type Courbe = SetPrepare['courbe'];
-export const COURBES: readonly Courbe[] = ['montee', 'plateau', 'montee-descente'];
-export const LIBELLES_COURBE: Record<Courbe, string> = { montee: 'Montée', plateau: 'Plateau', 'montee-descente': 'Montée puis descente' };
+export const COURBES: readonly Courbe[] = ['montee', 'plateau', 'montee-descente', 'libre'];
+export const LIBELLES_COURBE: Record<Courbe, string> = { montee: 'Montée', plateau: 'Plateau', 'montee-descente': 'Montée puis descente', libre: 'Libre' };
 
 /** Repères de la spec 007 : ≤ 3 % confortable, ≤ 6 % possible ; saut d’énergie signalé à partir de 3 points. */
 export const REPERES_SET = { tempoConfortablePct: 3, tempoPossiblePct: 6, sautEnergie: 3 } as const;
@@ -131,9 +131,9 @@ function contexte(morceaux: readonly Morceau[], courbe: Courbe): ContexteCourbe 
   return { courbe, n: morceaux.length, eMin: Math.min(...energies), eMax: Math.max(...energies) };
 }
 
-/** Énergie visée à la place i (0 à n − 1) ; null pour le plateau (pas de cible). */
+/** Énergie visée à la place i (0 à n − 1) ; null pour le plateau et la courbe libre (pas de cible). */
 export function cibleEnergie(courbe: Courbe, i: number, n: number, eMin: number, eMax: number): number | null {
-  if (courbe === 'plateau') return null;
+  if (courbe === 'plateau' || courbe === 'libre') return null;
   const x = n > 1 ? i / (n - 1) : 0;
   if (courbe === 'montee') return eMin + (eMax - eMin) * x;
   if (x <= SOMMET_MONTEE_DESCENTE) return eMin + ((eMax - eMin) * x) / SOMMET_MONTEE_DESCENTE;
@@ -142,7 +142,7 @@ export function cibleEnergie(courbe: Courbe, i: number, n: number, eMin: number,
 
 function partieMontante(ctx: ContexteCourbe, i: number): boolean {
   if (ctx.courbe === 'montee') return true;
-  if (ctx.courbe === 'plateau') return false;
+  if (ctx.courbe === 'plateau' || ctx.courbe === 'libre') return false;
   return ctx.n <= 1 || i / (ctx.n - 1) < SOMMET_MONTEE_DESCENTE;
 }
 

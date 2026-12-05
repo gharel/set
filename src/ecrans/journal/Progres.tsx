@@ -54,7 +54,7 @@ function CourbeExercice({ essais }: { essais: Essai[] }) {
   const fmt = (v: number) => avecUnite(v, p.unite, p.decimales);
   const reperes = [
     ...(progres.record !== null ? [{ valeur: progres.record, nom: 'record' }] : []),
-    ...(progres.moyenne5 !== null && points.length > 1 ? [{ valeur: progres.moyenne5, nom: 'moyenne' }] : []),
+    ...(progres.moyenne5 !== null && points.length > 1 ? [{ valeur: progres.moyenne5, nom: 'moyenne des 5 derniers' }] : []),
   ];
   return (
     <Carte titre="Exercices">

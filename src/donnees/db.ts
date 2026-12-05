@@ -18,6 +18,8 @@ export interface Reglages {
   melangeCue: number;
   /** Volume master, 0 à 1. */
   volumeMaster: number;
+  /** Courbe du crossfader : douce (puissance constante) ou franche (coupe nette). */
+  courbeCrossfader: 'douce' | 'franche';
   /** Latence mesurée (ms), retirée des taps. */
   latenceMs: number;
   plagePitch: 8 | 16 | 50;
@@ -42,6 +44,7 @@ export const REGLAGES_DEFAUT: Reglages = {
   modeCasque: 'melange',
   melangeCue: 0.5,
   volumeMaster: 0.8,
+  courbeCrossfader: 'douce',
   latenceMs: 0,
   plagePitch: 8,
   forceNudge: 0.04,
@@ -110,7 +113,11 @@ export interface SetPrepare {
   id?: number;
   nom: string;
   modifieLe: number;
-  courbe: 'montee' | 'plateau' | 'montee-descente';
+  courbe: 'montee' | 'plateau' | 'montee-descente' | 'libre';
+  /** Durée visée en minutes (facultative). */
+  dureeViseeMin?: number;
+  /** Heure de début « 22:30 » (facultative), pour l’heure de fin. */
+  heureDebut?: string;
   morceaux: Morceau[];
 }
 

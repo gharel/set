@@ -208,7 +208,7 @@ export function ActiverSon({ className }: { className?: string }) {
   if (audio === 'actif') return null;
   return (
     <div role="status" className={cn('flex flex-wrap items-center gap-3 rounded-xl border bg-primary-soft p-3 text-sm', className)}>
-      <p className="min-w-0 flex-1">
+      <p className="min-w-0 flex-1 basis-48">
         {audio === 'absent' ? 'Le navigateur attend un geste de votre part pour jouer du son.' : 'Le son est en veille après un moment de silence.'}
       </p>
       <Button type="button" size="sm" onClick={() => moteur.demarrerAudio()}>

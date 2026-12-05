@@ -1,43 +1,6 @@
 // Journal, mixes, progrès, réglages et données (spec 008 et 009).
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-
-/**
- * Premier lancement déjà fait : pose les réglages dans la base avant d’ouvrir l’appli. Attend que Dexie ait créé la
- * base (le serveur de dev est plus lent que la construction), puis quitte la page pour que la navigation suivante
- * recharge vraiment l’appli au lieu de changer seulement l’ancre.
- */
-async function profilPret(page: Page) {
-  await page.goto('./');
-  await page.waitForFunction(
-    () =>
-      new Promise<boolean>((ok) => {
-        const r = indexedDB.open('set');
-        r.onerror = () => ok(false);
-        r.onsuccess = () => {
-          const pret = r.result.objectStoreNames.contains('reglages');
-          r.result.close();
-          ok(pret);
-        };
-      }),
-  );
-  await page.evaluate(
-    () =>
-      new Promise<void>((ok, ko) => {
-        const r = indexedDB.open('set');
-        r.onerror = () => ko(r.error);
-        r.onsuccess = () => {
-          const db = r.result;
-          const t = db.transaction('reglages', 'readwrite');
-          t.objectStore('reglages').put({ id: 'reglages', premierLancementFait: true, logiciel: 'rekordbox', materiel: 'sans', depart: 'jamais' });
-          t.oncomplete = () => {
-            db.close();
-            ok();
-          };
-        };
-      }),
-  );
-}
+import { choisir, ouvrir, profilPret, sansDefilementHorizontal, sansViolation } from './commun';
 
 /** Données d’exemple : séances, essais et deux mixes, écrits directement dans la base. */
 async function donneesExemple(page: Page) {
@@ -90,17 +53,6 @@ async function donneesExemple(page: Page) {
   );
 }
 
-/** Ouvre une route de l’appli par un vrai chargement (et non un simple changement d’ancre). */
-async function ouvrir(page: Page, route: string) {
-  await page.goto('about:blank');
-  await page.goto('./#' + route);
-}
-
-async function sansDefilementHorizontal(page: Page) {
-  const large = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(large, 'défilement horizontal').toBeLessThanOrEqual(0);
-}
-
 test('journal : saisir un entraînement et le retrouver dans le journal', async ({ page }) => {
   await profilPret(page);
   await ouvrir(page, '/journal');
@@ -142,8 +94,7 @@ test('journal : évaluer un mix et retrouver « À travailler » dans le journal
     // Le bouton radio est masqué derrière sa pastille : on clique la pastille, comme une personne.
     const groupe = page.getByRole('group', { name: critere, exact: true });
     const nom = new RegExp(`^${n} sur 4`);
-    await groupe.locator('label', { has: page.getByRole('radio', { name: nom }) }).click();
-    await expect(groupe.getByRole('radio', { name: nom })).toBeChecked();
+    await choisir(groupe, nom);
   }
   await expect(page.getByText('À travailler')).toBeVisible();
   await sansDefilementHorizontal(page);
@@ -167,8 +118,9 @@ test('journal, progrès et mix : données d’exemple, sans défilement horizont
     await sansDefilementHorizontal(page);
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
-      const axe = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').analyze();
-      expect(axe.violations.map((v) => `${route} (${colorScheme}) : ${v.id} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)).toEqual([]);
+      // Les couleurs passent en transition au changement de thème : on mesure une fois la transition finie.
+      await page.waitForTimeout(400);
+      await sansViolation(page, `${route} (${colorScheme})`);
     }
     await page.emulateMedia({ colorScheme: 'light' });
   }

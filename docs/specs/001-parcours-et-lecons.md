@@ -1,6 +1,6 @@
 # 001 : parcours et leçons
 
-Statut : à valider.
+Statut : codée (version 0.1.0, 5 décembre 2026).
 
 ## Besoin
 Apprendre à mixer dans le bon ordre, une notion à la fois, en sachant toujours quoi faire ensuite, sans être bloqué si l’on sait déjà une partie.

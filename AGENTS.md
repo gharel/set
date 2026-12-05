@@ -6,7 +6,7 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-Cadrage du 5 décembre 2026 : marque aqua (teinte 178) **validée** ; nom et icône à choisir (noms proposés : Calé conseillé, Premier set, Sur le un, Mixons, Prémix, Bascule ; icônes à une seule platine dans `docs/identite/une-platine/`, n° 9 « diplôme » conseillée, planche `docs/identite/planche-une-platine.png`) ; benchmark, faits vérifiés sur Serato DJ et rekordbox, plan, specs 001 à 010, maquette (`maquette/index.html`, platines de bureau jouables ; captures dans `maquette/captures/`). **En attente de validation** : aucun code d’application, aucun dépôt GitHub avant le go de l’utilisateur.
+Version 0.1.0 du 5 décembre 2026 : lots 1 et 2 codés (specs 001 à 009), nom **Set**, icône n° 1 « jog » (`docs/identite/une-platine/01-jog.svg`), marque aqua (teinte 178). Dépôt public `gharel/set` (MIT), publié sur https://gharel.github.io/set/ par GitHub Actions depuis `main`. Le lot 3 (spec 010 : vos morceaux, contrôleur MIDI, deux sorties) reste **à valider** avant tout code. Pas encore vérifié : l’écoute réelle des pistes et de l’égaliseur, l’usage sur un vrai iPhone.
 
 ## Le produit
 

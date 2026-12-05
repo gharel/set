@@ -88,7 +88,7 @@ export interface LigneFrise {
 export type Bande = 'graves' | 'mediums' | 'aigus';
 
 export type ActionDemo =
-  | { temps: number; action: 'lire' | 'pause' | 'sortirBoucle'; voie: Voie; libelle?: string }
+  | { temps: number; action: 'lire' | 'pause' | 'sortirBoucle' | 'sync'; voie: Voie; libelle?: string }
   | { temps: number; action: 'pitch'; voie: Voie; valeur: number; libelle?: string } // pitch en fraction (0.02 = +2 %)
   | { temps: number; action: 'keylock' | 'cueCasque'; voie: Voie; valeur: boolean; libelle?: string }
   | { temps: number; action: 'gain'; voie: Voie; valeur: number; libelle?: string } // dB

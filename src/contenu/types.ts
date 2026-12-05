@@ -78,6 +78,8 @@ export interface Lecon {
   sansLogiciel?: boolean;
   /** Exercice lié (spec 004) et niveau conseillé ; outil lié pour 4.2 et 4.4, évaluation d’un mix pour 4.5. */
   exercice?: { id: IdExercice; niveau: Niveau; variante?: string; libelle?: string };
+  /** Autres exercices liés (2.3 : « Qui va plus vite ? » en plus de « Caler le tempo » ; 3.3 : « Garder le calage »). */
+  autresExercices?: { id: IdExercice; niveau: Niveau; variante?: string; libelle?: string }[];
   outil?: 'set' | 'mix' | 'roue' | 'tempo' | 'compteur';
   quiz: Question[];
   erreurs: string[];
@@ -96,6 +98,8 @@ export interface Correspondance {
   notion: string;
   serato?: string;
   rekordbox?: string;
+  /** Leçon qui explique la notion (« 1.2 »). */
+  lecon?: string;
   note?: string;
 }
 

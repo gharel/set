@@ -59,6 +59,17 @@ export async function sansDefilementHorizontal(page: Page, ou = '') {
 export async function sansViolation(page: Page, ou = '') {
   // Pointeur hors de tout bouton : l’état de survol (fond plus clair) n’est pas celui que l’on mesure.
   await page.mouse.move(0, 0);
+  // Pistes en préparation : les boutons des platines passent de désactivés à actifs, on attend la fin.
+  await expect(page.getByText('(chargement…)')).toHaveCount(0, { timeout: 30_000 });
+  // Transitions de couleur (activation, survol, thème) : on mesure les couleurs finales.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   const axe = await new AxeBuilder({ page }).exclude('[data-sonner-toaster]').analyze();
   expect(
     axe.violations.map(

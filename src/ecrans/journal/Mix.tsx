@@ -1,5 +1,5 @@
 // Évaluer un mix (spec 008) : titre, date, durée, logiciel, morceaux, emplacement du fichier, grille de six critères
-// notés de 1 à 5, ce qui n’allait pas, « À travailler » et comparaison avec le mix précédent.
+// notés de 1 à 4, ce qui n’allait pas, « À travailler » et comparaison avec le mix précédent.
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -37,16 +37,16 @@ interface Formulaire {
 
 const NOTES_VIDES: Notes = { calage: null, phrase: null, niveaux: null, basses: null, selection: null, energie: null };
 const TON_EVOLUTION: Record<Evolution, Ton> = { mieux: 'succes', pareil: 'neutre', 'moins-bien': 'attention' };
-const sur5 = (n: number) => `${n}${ESPACE_INSECABLE}sur${ESPACE_INSECABLE}${NOTE_MAX}`;
+const surMax = (n: number) => `${n}${ESPACE_INSECABLE}sur${ESPACE_INSECABLE}${NOTE_MAX}`;
 
-/** Une ligne de la grille : cinq boutons radio de 44 px, la note choisie décrite dessous. */
+/** Une ligne de la grille : quatre boutons radio de 44 px, la note choisie décrite dessous. */
 function NoteCritere({ critere, valeur, onChange }: { critere: CritereMix; valeur: number | null; onChange: (n: number) => void }) {
   const nom = useId();
   const descriptions = NOTES_DECRITES[critere];
   return (
     <fieldset className="flex min-w-0 flex-col gap-2">
       <legend className="mb-2 text-sm leading-snug font-medium">{LIBELLES_CRITERES_MIX[critere]}</legend>
-      <div className="grid max-w-xs grid-cols-5 gap-1.5">
+      <div className="grid max-w-xs grid-cols-4 gap-1.5">
         {descriptions.map((d, i) => {
           const n = i + 1;
           return (
@@ -61,7 +61,7 @@ function NoteCritere({ critere, valeur, onChange }: { critere: CritereMix; valeu
         })}
       </div>
       <p className="text-xs text-muted-foreground" aria-hidden="true">
-        {valeur ? fr(`${valeur} : ${descriptions[valeur - 1]}`) : fr(`De 1 (${descriptions[0]}) à 5 (${descriptions[4]}).`)}
+        {valeur ? fr(`${valeur} : ${descriptions[valeur - 1]}`) : fr(`De 1 (${descriptions[0]}) à 4 (${descriptions[3]}).`)}
       </p>
     </fieldset>
   );
@@ -218,7 +218,7 @@ export default function Mix() {
             </Champ>
           </Carte>
 
-          <Carte titre="La grille" action={<span className="text-xs text-muted-foreground">De 1 à 5 par critère</span>}>
+          <Carte titre="La grille" action={<span className="text-xs text-muted-foreground">De 1 à 4 par critère</span>}>
             <div className="flex flex-col gap-5">
               {CRITERES_MIX.map((c) => (
                 <NoteCritere key={c} critere={c} valeur={form.notes[c]} onChange={(n) => modifier('notes', { ...form.notes, [c]: n })} />
@@ -242,7 +242,7 @@ export default function Mix() {
                   <li key={c} className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-b py-1.5 text-sm last:border-b-0">
                     <span className="min-w-0 flex-1">{LIBELLES_CRITERES_MIX[c]}</span>
                     <span className="text-muted-foreground tabular-nums">
-                      {precedent.notes[c]} → {sur5(notesCompletes[c])}
+                      {precedent.notes[c]} → {surMax(notesCompletes[c])}
                     </span>
                     <Etiquette ton={TON_EVOLUTION[evolution[c]]} className={cn('min-w-[5.5rem] justify-center')}>
                       {LIBELLES_EVOLUTION[evolution[c]]}

@@ -22,16 +22,16 @@ import { pitchPour } from '@/domaine/tempo';
 import { niveauTempo } from '@/domaine/set';
 import { fr, nombre, pourcent } from '@/domaine/format';
 import type { Notation, Tonalite } from '@/domaine/types';
-import { ChoixSegmente } from '@/ecrans/commun/choix';
+import { ChoixSegmente } from '@/ecrans/commun/formulaire';
 import { jouerAccord } from '@/ecrans/commun/sons';
 import { Carte, EnTete, Etiquette, Note, type Ton } from '@/ecrans/commun/ui';
 import { cn } from '@/lib/utils';
 import { lireBpm, motCent, motDemiTon } from './saisie';
 
-const NOTATIONS: { valeur: Notation; libelle: string }[] = [
-  { valeur: 'camelot', libelle: '1A-12B' },
-  { valeur: 'openkey', libelle: 'Open Key' },
-  { valeur: 'classique', libelle: 'Classique' },
+const NOTATIONS: { v: Notation; nom: string }[] = [
+  { v: 'camelot', nom: '1A-12B' },
+  { v: 'openkey', nom: 'Open Key' },
+  { v: 'classique', nom: 'Classique' },
 ];
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -378,11 +378,8 @@ export default function Roue() {
         sousTitre={fr('Touchez une tonalité : ses compatibles s’allument. Mineures à l’intérieur, majeures à l’extérieur.')}
       />
       <div className="flex max-w-md flex-col gap-2">
-        <span className="text-sm font-medium" id="roue-notation">
-          Notation
-        </span>
         <ChoixSegmente
-          libelle="Notation des tonalités"
+          legende="Notation des tonalités"
           options={NOTATIONS}
           valeur={notation}
           onChange={(v) => void reglerUn('notation', v)}

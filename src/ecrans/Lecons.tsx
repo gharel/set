@@ -9,7 +9,7 @@ import { OPTIONS_PARCOURS } from '@/donnees/progression';
 import { CATALOGUE } from '@/domaine/exercices/catalogue';
 import { avecUnite, fr, quantite } from '@/domaine/format';
 import { etatDeLecon, LIBELLES_ETAT, type EtatAffiche } from '@/domaine/parcours';
-import { ChoixSegmente } from './commun/choix';
+import { ChoixSegmente } from './commun/formulaire';
 import { EnTete, Ligne, Liste } from './commun/ui';
 
 type Filtre = 'toutes' | 'a-faire' | 'faites';
@@ -58,11 +58,12 @@ export default function Lecons() {
     <div className="flex max-w-3xl flex-col gap-6">
       <EnTete titre="Leçons" sousTitre={fr(`${LECONS.length} leçons en 4 niveaux · ${quantite(faites, 'faite')}`)} />
       <ChoixSegmente<Filtre>
-        libelle="Leçons à afficher"
+        legende="Leçons à afficher"
+        legendeMasquee
         options={[
-          { valeur: 'toutes', libelle: 'Toutes' },
-          { valeur: 'a-faire', libelle: 'À faire' },
-          { valeur: 'faites', libelle: 'Faites' },
+          { v: 'toutes', nom: 'Toutes' },
+          { v: 'a-faire', nom: 'À faire' },
+          { v: 'faites', nom: 'Faites' },
         ]}
         valeur={filtre}
         onChange={setFiltre}

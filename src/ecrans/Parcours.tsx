@@ -17,7 +17,7 @@ import { debutSemaine, leconsFaitesParNiveau, minutesParSemaine } from '@/domain
 import { dernierEssai } from '@/domaine/historique';
 import { exercicesDeLecon, niveauDeLecon, reprendre, seanceDuJour, type DureeSeance, type EtapeSeance } from '@/domaine/parcours';
 import type { Essai, Logiciel } from '@/domaine/types';
-import { ChoixSegmente } from './commun/choix';
+import { ChoixSegmente } from './commun/formulaire';
 import { jourRelatif } from './commun/dates';
 import { lienExercice, LIBELLES_NIVEAU, NOMS_LOGICIEL, NOMS_MATERIEL } from './commun/libelles';
 import { Carte, EnTete, Etiquette, Jauge, Mesure, Note, Numero, TON_VERDICT } from './commun/ui';
@@ -146,11 +146,12 @@ function SeanceDuJourCarte({ etats, essais }: { etats: EtatLecon[]; essais: Essa
       }
     >
       {!enCours && (
-        <ChoixSegmente<`${DureeSeance}`>
-          libelle="Durée de la séance"
-          options={[15, 30, 45].map((d) => ({ valeur: `${d}` as `${DureeSeance}`, libelle: avecUnite(d, 'min') }))}
-          valeur={`${duree}`}
-          onChange={(v) => setDuree(Number(v) as DureeSeance)}
+        <ChoixSegmente<DureeSeance>
+          legende="Durée de la séance"
+          legendeMasquee
+          options={([15, 30, 45] as const).map((d) => ({ v: d, nom: avecUnite(d, 'min') }))}
+          valeur={duree}
+          onChange={setDuree}
         />
       )}
       <ol className="flex flex-col" aria-label={fr(`Étapes de la séance, ${total} min en tout`)}>

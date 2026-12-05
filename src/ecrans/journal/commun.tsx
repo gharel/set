@@ -39,53 +39,32 @@ export function sousTitreSeance(s: Seance, maintenant: number): string {
   return fr([jourRelatif(s.date, maintenant), themes.join(', ')].filter(Boolean).join(' · '));
 }
 
-/** Notes de 1 à 5 décrites pour chaque critère de la grille (choix de l’appli). */
-export const NOTES_DECRITES: Record<CritereMix, [string, string, string, string, string]> = {
-  calage: [
-    'on entend souvent deux kicks',
-    'des décalages fréquents, vite corrigés',
-    'quelques décalages audibles',
-    'un décalage rare et bref',
-    'aucun décalage audible',
-  ],
+/** Notes de 1 à 4 décrites pour chaque critère de la grille (spec 008, choix de l’appli). */
+export const NOTES_DECRITES: Record<CritereMix, [string, string, string, string]> = {
+  calage: ['on entend souvent deux kicks', 'des décalages fréquents, vite corrigés', 'un décalage rare et bref', 'aucun décalage audible'],
   phrase: [
     'les morceaux entrent n’importe où',
     'souvent hors des débuts de phrase',
-    'une entrée sur deux sur un début de phrase',
     'presque toutes les entrées sur un début de phrase',
     'chaque entrée et chaque bascule sur une phrase',
   ],
-  niveaux: [
-    'saturation ou trous de volume fréquents',
-    'plusieurs sauts de volume nets',
-    'quelques sauts de volume',
-    'un léger écart par endroits',
-    'volume régulier, jamais dans le rouge',
-  ],
+  niveaux: ['saturation ou trous de volume fréquents', 'plusieurs sauts de volume nets', 'un léger écart par endroits', 'volume régulier, jamais dans le rouge'],
   basses: [
     'souvent deux basses ensemble, ou aucune',
     'des basses qui se chevauchent à plusieurs transitions',
-    'quelques chevauchements',
     'des bascules propres, une ou deux approximatives',
     'chaque bascule nette, sur une phrase',
   ],
   selection: [
     'des enchaînements qui frottent souvent',
     'plusieurs enchaînements qui frottent',
-    'un ou deux enchaînements qui frottent',
     'des enchaînements justes, un choix discutable',
     'chaque enchaînement sonne juste',
   ],
-  energie: [
-    'l’énergie retombe sans raison',
-    'un déroulé en dents de scie',
-    'quelques creux ou sauts',
-    'un déroulé cohérent, un passage plat',
-    'l’énergie suit la courbe voulue',
-  ],
+  energie: ['l’énergie retombe sans raison', 'un déroulé en dents de scie', 'un déroulé cohérent, un passage plat', 'l’énergie suit la courbe voulue'],
 };
 
-export const NOTE_MAX = 5;
+export const NOTE_MAX = 4;
 
 /** « 1er » pour le premier jour du mois. */
 function jourDuMois(d: Date): string {
@@ -119,7 +98,7 @@ export function MinutesParSemaine({ seances, maintenant }: { seances: readonly S
   );
 }
 
-/** Six critères en barres de 1 à 5 (maquette : grille du journal). */
+/** Six critères en barres de 1 à 4 (maquette : grille du journal). */
 export function BarresCriteres({ notes }: { notes: Mix['notes'] }) {
   return (
     <dl className="grid grid-cols-[minmax(0,1fr)_4rem_auto] items-center gap-x-3 gap-y-1.5 text-[13px] sm:grid-cols-[minmax(0,1fr)_7rem_auto]">
@@ -129,7 +108,7 @@ export function BarresCriteres({ notes }: { notes: Mix['notes'] }) {
           <div key={c} className="contents">
             <dt className="min-w-0 leading-snug">{LIBELLES_CRITERES_MIX[c]}</dt>
             <dd className="contents">
-              <span className="grid grid-cols-5 gap-[3px]" aria-hidden="true">
+              <span className="grid grid-cols-4 gap-[3px]" aria-hidden="true">
                 {Array.from({ length: NOTE_MAX }, (_, k) => (
                   <span key={k} className={cn('h-1.5 rounded-[3px] bg-muted', k < n && (n <= 2 ? 'bg-warning' : 'bg-primary'))} />
                 ))}

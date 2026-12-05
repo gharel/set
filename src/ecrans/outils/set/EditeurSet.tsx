@@ -27,7 +27,7 @@ import {
   type PropositionOrdre,
 } from '@/domaine/set';
 import type { Notation } from '@/domaine/types';
-import { ChoixSegmente } from '@/ecrans/commun/choix';
+import { ChoixSegmente } from '@/ecrans/commun/formulaire';
 import { heure } from '@/ecrans/commun/dates';
 import { GraphiqueCourbe } from '@/ecrans/commun/graphiques';
 import { Carte, EnTete, Note, Numero } from '@/ecrans/commun/ui';
@@ -38,7 +38,7 @@ import { FormulaireMorceau } from './FormulaireMorceau';
 import { ImportXml } from './ImportXml';
 import { ListeMorceaux } from './ListeMorceaux';
 
-const OPTIONS_COURBE = COURBES.map((c) => ({ valeur: c, libelle: LIBELLES_COURBE[c] }));
+const OPTIONS_COURBE = COURBES.map((c) => ({ v: c, nom: LIBELLES_COURBE[c] }));
 
 function Courbes({ morceaux, courbe }: { morceaux: Morceau[]; courbe: Courbe }) {
   const n = morceaux.length;
@@ -301,10 +301,7 @@ export function EditeurSet({ set }: { set: SetPrepare & { id: number } }) {
                 }}
               />
             </div>
-            <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium">Courbe d’énergie</span>
-              <ChoixSegmente libelle="Courbe d’énergie" options={OPTIONS_COURBE} valeur={set.courbe} onChange={(c) => enregistrer({ courbe: c })} />
-            </div>
+            <ChoixSegmente legende="Courbe d’énergie" options={OPTIONS_COURBE} valeur={set.courbe} onChange={(c) => enregistrer({ courbe: c })} />
             <div className="grid grid-cols-2 gap-3">
               <div className="flex min-w-0 flex-col gap-2">
                 <Label htmlFor={`${id}-debut`}>Heure de début</Label>

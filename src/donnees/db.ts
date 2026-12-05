@@ -87,7 +87,7 @@ export interface Mix {
   morceaux: string;
   /** Où est le fichier audio (on ne le stocke pas). */
   emplacement: string;
-  /** Six critères notés de 1 à 5 : calage, phrasé, niveaux, basses, sélection, énergie. */
+  /** Six critères notés de 1 à 4 : calage, phrasé, niveaux, basses, sélection, énergie. */
   notes: Record<'calage' | 'phrase' | 'niveaux' | 'basses' | 'selection' | 'energie', number>;
   aTravailler: string;
 }

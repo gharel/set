@@ -141,7 +141,7 @@ test('journal : évaluer un mix et retrouver « À travailler » dans le journal
   for (const [critere, n] of notes) {
     // Le bouton radio est masqué derrière sa pastille : on clique la pastille, comme une personne.
     const groupe = page.getByRole('group', { name: critere, exact: true });
-    const nom = new RegExp(`^${n} sur 5`);
+    const nom = new RegExp(`^${n} sur 4`);
     await groupe.locator('label', { has: page.getByRole('radio', { name: nom }) }).click();
     await expect(groupe.getByRole('radio', { name: nom })).toBeChecked();
   }

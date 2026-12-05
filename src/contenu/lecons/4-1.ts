@@ -44,7 +44,7 @@ export const lecon: Lecon = {
   dureeMin: 12,
   notions: [
     'Chaque morceau est écrit dans une tonalité, par exemple do mineur. Deux morceaux dont les tonalités s’accordent sonnent bien ensemble pendant un mélange. Sinon, certaines notes frottent.',
-    'La notation 1A à 12B les range sur une roue de 12 numéros. La lettre A désigne un mineur, la lettre B un majeur : 8A est do mineur, 8B est mi bémol majeur. Elle a été créée par Mixed In Key.',
+    'La notation 1A à 12B les range sur une roue de 12 numéros. La lettre A désigne un mineur, la lettre B un majeur : 8A est la mineur, 8B est do majeur. Elle a été créée par Mixed In Key.',
     'À partir d’une case, par exemple 8A, sont compatibles :',
     '- la même case : 8A ;',
     '- un numéro de plus ou de moins, avec la même lettre : 7A et 9A ;',
@@ -103,7 +103,7 @@ export const lecon: Lecon = {
       enonce: 'La lettre A désigne une tonalité majeure.',
       choix: ['Vrai', 'Faux'],
       bonnes: [1],
-      explication: 'A désigne un mineur, B un majeur : 8A est do mineur, 8B est mi bémol majeur.',
+      explication: 'A désigne un mineur, B un majeur : 8A est la mineur, 8B est do majeur.',
     },
     {
       type: 'vrai-faux',

@@ -2,7 +2,7 @@ import type { EntreeLexique } from '@/contenu/types';
 
 /** Lexique des termes anglais ou techniques, par ordre alphabétique. */
 export const LEXIQUE: EntreeLexique[] = [
-  { terme: '1A-12B', definition: 'Notation des tonalités sur 24 cases : un numéro de 1 à 12 et une lettre, A pour mineur, B pour majeur (8A = do mineur, 8B = mi bémol majeur). Voir Camelot.', lecon: '4.1' },
+  { terme: '1A-12B', definition: 'Notation des tonalités sur 24 cases : un numéro de 1 à 12 et une lettre, A pour mineur, B pour majeur (8A = la mineur, 8B = do majeur). Voir Camelot.', lecon: '4.1' },
   { terme: 'Aigus', definition: 'La bande haute de l’égaliseur : cymbales, charleston, brillance.', lecon: '3.2' },
   { terme: 'Alphanumeric', definition: 'Affichage de la tonalité de rekordbox sous forme « 1A », « 2A »… Le manuel ne dit pas qu’il suit exactement la roue 1A-12B : à vérifier sur un morceau.', lecon: '4.1' },
   { terme: 'Analyse', definition: 'Calcul fait par le logiciel sur un morceau : BPM, grille de temps, tonalité. Dans rekordbox, elle peut aussi porter sur les phrases et les voix.', lecon: '1.3' },

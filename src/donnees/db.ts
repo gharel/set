@@ -7,6 +7,8 @@ export interface Reglages {
   premierLancementFait: boolean;
   logiciel: Logiciel | null;
   materiel: Materiel | null;
+  /** Modèle du contrôleur, en texte libre (facultatif). */
+  modeleControleur: string;
   depart: Depart | null;
   notation: Notation;
   /** Aides visuelles par défaut en mix libre (formes d’onde, grille, BPM). */
@@ -33,6 +35,7 @@ export const REGLAGES_DEFAUT: Reglages = {
   premierLancementFait: false,
   logiciel: null,
   materiel: null,
+  modeleControleur: '',
   depart: null,
   notation: 'camelot',
   aidesVisuelles: true,

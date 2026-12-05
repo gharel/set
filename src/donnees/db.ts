@@ -102,6 +102,8 @@ export interface Morceau {
   /** Énergie de 1 à 10. */
   energie: number;
   dureeS: number;
+  /** Emplacement du fichier (attribut Location d’un XML rekordbox), pour l’export M3U8 ; absent si saisi à la main. */
+  emplacement?: string;
 }
 
 export interface SetPrepare {

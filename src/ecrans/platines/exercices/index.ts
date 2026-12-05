@@ -22,5 +22,5 @@ export const DEROULES: Record<IdExercice, ComponentType<PropsDeroule>> = {
   transition: DerouleTransition,
 };
 
-export { terminerEssaiCourant } from './commun';
+export { DemarrageAuto, terminerEssaiCourant } from './commun';
 export type { PropsDeroule, ReglagesEssai } from './commun';

@@ -128,6 +128,8 @@ export function DerouleBasses({ config, reglages, onDebut, onFin }: PropsDeroule
   });
   const [etape, setEtape] = useState<Etape>('pret');
   const [avance, setAvance] = useState(0);
+  // Temps qui restent avant le début de la phrase annoncée (décompte à l’écran, sauf en difficile).
+  const [restant, setRestant] = useState<number | null>(null);
   const phrase = useMoteur((s) => s.platines.A.phrase);
   const permissions = usePermissions(config, etape !== 'encours');
   const debut = useRef(0);
@@ -184,10 +186,20 @@ export function DerouleBasses({ config, reglages, onDebut, onFin }: PropsDeroule
     if (p === null) return;
     const v = Math.max(0, Math.min(1, (p - debut.current) / (fin - debut.current)));
     setAvance((x) => (Math.abs(x - v) > 0.004 ? v : x));
+    setRestant(Math.ceil(d.debutPhraseTemps - p));
     if (p >= fin) terminer();
   });
 
-  const statut =
+  const decompte = d.annonce !== 'oreille' && restant !== null && restant >= 1 && restant <= 4 ? restant : null;
+  const statutAnnonce =
+    restant === null || restant > 4
+      ? `Phrase ${phrase}00a0: échangez les graves au début de la phrase ${d.phraseAnnoncee}, dans ${Math.max(1, Math.ceil((restant ?? 0) / 4))} ${Math.ceil((restant ?? 0) / 4) > 1 ? 'mesures' : 'mesure'}.`
+      : restant >= 1
+        ? `Préparez-vous00a0: ${restant}…`
+        : restant > -4
+          ? 'Maintenant00a0!'
+          : 'Laissez jouer B avec ses basses.';
+  const statutAncien =
     d.annonce === 'oreille'
       ? 'Échangez les graves de A et B à la prochaine phrase.'
       : phrase < d.phraseAnnoncee
@@ -201,7 +213,7 @@ export function DerouleBasses({ config, reglages, onDebut, onFin }: PropsDeroule
         pret={pret}
         erreur={erreur}
         onCommencer={commencer}
-        statut={statut}
+        statut={d.annonce === 'oreille' ? statutAncien : statutAnnonce}
         progression={avance}
         avant={
           <p className="mb-1">
@@ -209,7 +221,13 @@ export function DerouleBasses({ config, reglages, onDebut, onFin }: PropsDeroule
             {d.mode === 'franche' ? 'Coupez A et ouvrez B d’un coup, sur le 1.' : 'Bascule progressive permise, sur une mesure au plus.'}
           </p>
         }
-      />
+      >
+        {decompte !== null && (
+          <p aria-hidden="true" className="text-center text-5xl leading-none font-semibold text-primary tabular-nums">
+            {decompte}
+          </p>
+        )}
+      </BandeauEssai>
       <Pupitre permissions={permissions} aides={config.aides} notation={reglages.notation} barre="plein" ongletInitial="mixette" couperGraves />
     </div>
   );

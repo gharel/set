@@ -99,7 +99,8 @@ export type ActionDemo =
   | { temps: number; action: 'boucle'; voie: Voie; valeur: number; libelle?: string } // longueur en temps
   | { temps: number; action: 'decaler'; voie: Voie; valeur: number; libelle?: string } // décalage de phase en ms
   | { temps: number; action: 'echo'; voie: Voie; valeur: number; libelle?: string } // effet préparé : echo d’une durée en temps
-  | { temps: number; action: 'texte'; libelle: string };
+  | { temps: number; action: 'texte'; libelle: string }
+  | { temps: number; action: 'clic'; aigu?: boolean; libelle?: string }; // tap montré par Set (aigu sur le 1)
 
 export interface Demo {
   titre: string;

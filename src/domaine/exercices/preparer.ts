@@ -51,7 +51,10 @@ export type DetailsEssai =
       exercice: 'taper';
       /** « tous » : chaque temps ; « un » : seulement le 1. */
       mode: 'tous' | 'un';
-      mesuresEcoute: number;
+      /** Échauffement : la piste joue, les taps ont un retour mais ne comptent pas (environ 5 s). */
+      mesuresEchauffement: number;
+      /** Décompte « 4, 3, 2, 1 » juste avant les taps notés. */
+      mesuresDecompte: number;
       mesuresTaps: number;
       tapsAttendus: number;
     }
@@ -260,7 +263,7 @@ export function preparerEssai(id: IdExercice, niveau: Niveau, graine: number, va
         aides: niveau === 'facile' ? TOUTES() : niveau === 'moyen' ? { ...AUCUNE(), bpm: true } : AUCUNE(),
         reperesPhrase: niveau === 'difficile' ? 'coupes' : 'reglage',
         commandes: sans,
-        details: { exercice: 'taper', mode, mesuresEcoute: 2, mesuresTaps: 4, tapsAttendus: mode === 'tous' ? 16 : 4 },
+        details: { exercice: 'taper', mode, mesuresEchauffement: 3, mesuresDecompte: 1, mesuresTaps: 4, tapsAttendus: mode === 'tous' ? 16 : 4 },
       };
     }
     case 'phrases': {

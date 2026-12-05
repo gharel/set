@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 0.2.0 (5 décembre 2026)
+
+Passe sur les exercices pour qu’ils frustrent moins.
+
+- **Avant chaque exercice** : le déroulé en trois étapes et un exemple à écouter, puis « Commencer l’essai », qui part dès que les pistes sont prêtes.
+- **Taper les temps** : l’exemple fait entendre Set qui tape, avec un clic sur chaque temps. L’essai commence par un échauffement d’environ 5 s, qui ne compte pas et dit si vous êtes pile, en avance ou en retard. Ensuite viennent un décompte 4, 3, 2, 1 avec clics, puis les 4 mesures notées.
+- **Repérer les phrases** : l’exemple marque deux débuts de phrase d’un clic.
+- **Bascule des basses** : nombre de mesures avant la phrase annoncée, puis décompte (facile et moyen).
+- **Recommencer pendant l’essai**, sans qu’il soit noté. Depuis le bilan, « Recommencer » saute l’introduction.
+
 ## 0.1.0 (5 décembre 2026)
 
 Première version : lots 1 et 2 du plan (`docs/PLAN.md`). Le lot 3 (spec 010) reste à valider.

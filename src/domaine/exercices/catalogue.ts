@@ -42,9 +42,9 @@ export const CATALOGUE: Record<IdExercice, FicheExercice> = {
     titre: 'Taper les temps',
     resume: fr('Taper sur chaque temps, puis seulement sur le 1.'),
     consignes: {
-      facile: fr('Écoutez deux mesures, puis tapez sur chaque temps pendant quatre mesures.'),
-      moyen: fr('Écoutez deux mesures, puis tapez seulement sur le 1 de chaque mesure pendant quatre mesures.'),
-      difficile: fr('Tapez seulement sur le 1 de chaque mesure pendant quatre mesures, sans repères de phrase.'),
+      facile: fr('Échauffez-vous quelques secondes, puis, après le décompte, tapez sur chaque temps pendant quatre mesures.'),
+      moyen: fr('Échauffez-vous quelques secondes, puis, après le décompte, tapez seulement sur le 1 de chaque mesure pendant quatre mesures.'),
+      difficile: fr('Après l’échauffement et le décompte, tapez seulement sur le 1 de chaque mesure pendant quatre mesures, sans repères de phrase.'),
     },
     lot: 1,
     lecons: ['1.1', '1.4'],

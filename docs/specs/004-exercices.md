@@ -1,6 +1,6 @@
 # 004 : exercices notés
 
-Statut : codée (version 0.1.0, 5 décembre 2026).
+Statut : codée (version 0.2.0, 5 décembre 2026 : introduction, exemple, échauffement et décompte ajoutés après le premier essai réel).
 
 ## Besoin
 S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et savoir objectivement où l’on en est : un écart en millisecondes, en BPM ou en décibels, pas une note flatteuse.
@@ -9,6 +9,10 @@ S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et sav
 
 ### Commun à tous les exercices
 - **Écran** : consigne en une phrase, niveau (facile, moyen, difficile), platines dans la disposition de la spec 003 réduite aux commandes utiles, bouton « Commencer », puis bilan.
+- **Avant l’essai** : « Comment ça se passe » en trois étapes, puis un exemple à écouter, puis « Commencer l’essai ». L’essai part dès que les pistes sont prêtes.
+  - L’exemple montre le geste lui-même pour « Taper les temps » et « Repérer les phrases » : un clic là où il faut taper. Pour les autres exercices, c’est la démonstration de la leçon liée.
+  - « Recommencer » et « Rejouer cet essai », depuis le bilan, sautent cette introduction ; « Revoir les étapes et l’exemple » la rouvre.
+- **Recommencer** : pendant l’essai, un bouton relance l’essai depuis le début sans le noter (essai abandonné).
 - **Niveaux** : ils changent l’écart de départ, les aides visuelles (formes d’onde, grille, BPM) et les commandes permises (sync toujours interdit, sauf en facile de « Caler le tempo » pour comparer).
 - **Bilan** : les mesures, leur sens (« 6 ms : calé, on n’entend qu’un seul kick »), un verdict parmi **calé ou réussi / presque / à retravailler**, le record, la leçon liée, « Recommencer » et « Niveau suivant ».
 - **Seuils** : ce sont des choix de Set, affichés comme tels (« seuils de l’appli ») et réglables dans Réglages ; valeurs par défaut ci-dessous.
@@ -19,7 +23,8 @@ S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et sav
 ### Les dix exercices
 
 **1. Taper les temps** (lot 1, leçons 1.1 et 1.4)
-- Une piste joue ; après 2 mesures d’écoute, taper sur chaque temps pendant 4 mesures (16 taps), ou seulement sur le 1 en moyen, ou sur le 1 sans repères de phrase en difficile.
+- Une piste joue. **Échauffement** de 3 mesures (environ 5 s) : on tape déjà, chaque appui reçoit un retour (« Pile », « En avance de 40 ms », « En retard de 30 ms », « Ce n’est pas le 1 ») et rien ne compte. **Décompte** d’une mesure : 4, 3, 2, 1 en grand, un clic par temps. Puis **4 mesures notées** : taper sur chaque temps (16 taps), ou seulement sur le 1 en moyen, ou sur le 1 sans repères de phrase en difficile.
+- Les quatre cases des temps s’allument pendant l’échauffement et le décompte. En facile, elles restent visibles pendant les taps notés, avec le retour sur chaque appui. En moyen et difficile, il n’y a plus de retour avant le bilan.
 - Mesures : écart moyen absolu au temps le plus proche (ms), régularité (écart type), taps hors du bon temps (en moyen et difficile, un tap sur un autre temps que le 1 compte comme raté).
 - Seuils : réussi ≤ 25 ms, presque ≤ 50 ms.
 
@@ -56,6 +61,7 @@ S’entraîner aux gestes du mix jusqu’à ce qu’ils deviennent sûrs, et sav
 **7. Bascule des basses** (lot 1, leçon 3.2)
 - A et B jouent calées et en phase de phrase, faders en haut, graves de B coupés. Consigne : échanger les graves au début de la phrase annoncée (« au début de la phrase 9 »).
 - Facile : bascule franche (on coupe l’un et on ouvre l’autre sur le 1) ; moyen : bascule progressive permise sur 1 mesure ; difficile : aides masquées et phrase annoncée seulement à l’oreille (« à la prochaine phrase »).
+- Facile et moyen : le nombre de mesures avant la phrase annoncée s’affiche, puis un décompte 4, 3, 2, 1 et « Maintenant ! ».
 - Une voie « a ses basses » quand son égaliseur grave et son fader laissent passer plus que −6 dB de graves.
 - Mesures : moment de la bascule par rapport au début de la phrase (temps), durée avec les deux basses ensemble, durée sans aucune basse (temps).
 - Seuils : réussi = bascule à ±1 temps du début de phrase, chevauchement et trou ≤ 1 temps (≤ 4 temps en moyen) ; presque = ±2 temps.

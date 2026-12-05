@@ -34,10 +34,12 @@ const FORMAT_DATE = new Intl.DateTimeFormat('fr-FR', {
   timeStyle: 'short',
 });
 
-function lienExercice(id: IdExercice, niveau: Niveau, variante?: string, graine?: number): string {
+/** Lien vers un exercice ; `direct` saute les étapes et l’exemple (on recommence ce qu’on vient de faire). */
+function lienExercice(id: IdExercice, niveau: Niveau, variante?: string, graine?: number, direct = false): string {
   const p = new URLSearchParams({ niveau });
   if (variante) p.set('variante', variante);
   if (graine !== undefined) p.set('graine', String(graine));
+  if (direct) p.set('direct', '1');
   return `/exercice/${id}?${p.toString()}`;
 }
 
@@ -368,7 +370,7 @@ export default function Bilan() {
       <nav aria-label="Suite" className="flex flex-col gap-2">
         <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
           <Button asChild variant="outline">
-            <Link to={lienExercice(id, essai.niveau, variante)}>
+            <Link to={lienExercice(id, essai.niveau, variante, undefined, true)}>
               <RotateCcw aria-hidden="true" />
               Recommencer
             </Link>
@@ -390,7 +392,7 @@ export default function Bilan() {
           )}
         </div>
         <Button asChild variant="ghost" className="h-auto min-h-9 justify-start py-2 text-left whitespace-normal">
-          <Link to={lienExercice(id, essai.niveau, variante, essai.graine)}>
+          <Link to={lienExercice(id, essai.niveau, variante, essai.graine, true)}>
             <Repeat aria-hidden="true" />
             Rejouer cet essai (mêmes pistes, même départ)
           </Link>

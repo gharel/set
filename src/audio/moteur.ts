@@ -983,16 +983,17 @@ export class Moteur {
   }
 
   /** Clic de métronome : aigu (début de mesure) ou grave. */
-  jouerClic(aigu: boolean): void {
+  /** Clic de métronome, tout de suite ou à une heure audio donnée (exemples des exercices). */
+  jouerClic(aigu: boolean, heure?: number): void {
     if (!this.demarrerAudio() || !this.ctx) return;
     const fe = this.ctx.sampleRate;
     const canal = new Float32Array(Math.round(fe * 0.05));
     const f = aigu ? 1760 : 1100;
     for (let i = 0; i < canal.length; i++) canal[i] = Math.sin((2 * Math.PI * f * i) / fe) * Math.exp(-i / (fe * 0.008)) * 0.5;
-    this.jouerPonctuel([canal], 1);
+    this.jouerPonctuel([canal], 1, heure);
   }
 
-  private jouerPonctuel(canaux: Float32Array[], gain: number): void {
+  private jouerPonctuel(canaux: Float32Array[], gain: number, heure?: number): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const b = ctx.createBuffer(canaux.length, canaux[0].length, ctx.sampleRate);
@@ -1002,8 +1003,9 @@ export class Moteur {
     const g = ctx.createGain();
     g.gain.value = gain;
     src.connect(g).connect(ctx.destination);
-    src.start();
-    this.dernierSon = ctx.currentTime + b.duration;
+    const debut = Math.max(ctx.currentTime, heure ?? 0);
+    src.start(debut);
+    this.dernierSon = Math.max(this.dernierSon, debut + b.duration);
   }
 
   // --- Démonstrations --------------------------------------------------------------------------
@@ -1151,6 +1153,9 @@ export class Moteur {
     try {
       switch (a.action) {
         case 'texte':
+          break;
+        case 'clic':
+          this.jouerClic(a.aigu ?? false, heure);
           break;
         case 'lire': {
           const d = this.decks[a.voie];

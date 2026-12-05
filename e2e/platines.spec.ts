@@ -62,7 +62,7 @@ async function onglet(page: Page, nom: 'Platine A' | 'Platine B' | 'Mixette') {
 }
 
 async function ouvrirExercice(page: Page, id: string, variante?: string, graine = 4242) {
-  await page.goto(`./#/exercice/${id}?niveau=facile&graine=${graine}${variante ? `&variante=${variante}` : ''}&e2e=1`);
+  await page.goto(`./#/exercice/${id}?niveau=facile&graine=${graine}${variante ? `&variante=${variante}` : ''}&direct=1&e2e=1`);
   await expect(page.getByTestId('commencer')).toBeEnabled({ timeout: 90_000 });
   // Laisse finir la transition du bouton (opacité de l’état désactivé) avant de mesurer les contrastes.
   await page.waitForTimeout(300);
@@ -281,4 +281,33 @@ test('captures des platines, d’un exercice et d’un bilan', async ({ page }, 
       fullPage: true,
     });
   }
+});
+
+test.describe('avant l’essai et pendant', () => {
+  test('introduction : étapes, exemple, puis « Taper les temps » avec échauffement, décompte et taps notés', async ({ page }) => {
+    await profilPret(page);
+    await page.goto('./#/exercice/taper?niveau=facile&graine=4242&e2e=1');
+    await expect(page.getByRole('heading', { level: 2, name: 'Comment ça se passe' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Comment ça se passe' }).getByRole('listitem')).toHaveCount(3);
+    await expect(page.getByRole('heading', { level: 3, name: 'Exemple à écouter' })).toBeVisible();
+    await sansDefilementHorizontal(page, 'introduction');
+    await sansViolation(page, 'introduction');
+
+    // « Commencer l’essai » : l’essai part tout seul dès que la piste est prête, par l’échauffement.
+    await page.getByTestId('commencer-essai').click();
+    const statut = page.getByRole('region', { name: 'Déroulé de l’essai' }).getByRole('status');
+    await expect(statut.first()).toContainText('Échauffement', { timeout: 90_000 });
+    await page.getByTestId('taper').click();
+    await expect(page.getByText(/Pile|En avance de|En retard de/)).toBeVisible();
+    await expect(statut.first()).toContainText('Ça commence dans', { timeout: 20_000 });
+    await expect(statut.first()).toContainText('À vous', { timeout: 10_000 });
+    await sansDefilementHorizontal(page, 'taps notés');
+
+    // Recommencer pendant l’essai : rien n’est noté, l’essai repart de l’échauffement.
+    await page.getByRole('button', { name: 'Recommencer' }).click();
+    await expect(statut.first()).toContainText('Échauffement', { timeout: 90_000 });
+    await page.evaluate(() => (window as unknown as { __setExercice?: { terminer: () => boolean } }).__setExercice?.terminer());
+    await expect(page).toHaveURL(/#\/bilan\/\d+$/, { timeout: 15_000 });
+    await expect(page.getByRole('link', { name: 'Recommencer' })).toHaveAttribute('href', /direct=1/);
+  });
 });

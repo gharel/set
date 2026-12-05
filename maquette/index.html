@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<title>Set : maquette</title>
+<link rel="icon" href="set.svg">
+<style>
+@font-face { font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(polices/inter-latin-ext-wght-normal.woff2) format('woff2-variations'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(polices/inter-latin-wght-normal.woff2) format('woff2-variations'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+</style>
+<link rel="stylesheet" href="socle-shadcn.css">
+<link rel="stylesheet" href="set.css">
+<style>
+/* Présentation de la maquette : une galerie de téléphones, puis l’écran de bureau */
+body.galerie { background: var(--muted); padding: 28px; color: var(--foreground); }
+.galerie__titre { max-width: 1290px; margin: 0 auto 24px; display: flex; align-items: center; gap: 14px; }
+.galerie__titre img { width: 44px; height: 44px; }
+.galerie__titre .ui-btn { margin-left: auto; }
+.galerie__grille { display: grid; grid-template-columns: repeat(3, 390px); gap: 28px 60px; justify-content: center; }
+.cadre { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.cadre__nom { font: 600 15px/1.2 var(--font-sans); }
+.tel { position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 28px; border: 1px solid var(--border); background: var(--background); box-shadow: var(--shadow-lg); }
+.bureau-cadre { max-width: 1290px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 10px; }
+.bureau { width: 1290px; height: 860px; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); background: var(--background); box-shadow: var(--shadow-lg); display: grid; grid-template-columns: 240px 1fr; }
+</style>
+</head>
+<body class="galerie">
+<div class="galerie__titre"><img src="set.svg" alt=""><div><h1>Set : maquette</h1><p class="attenue petit">Données fictives. Téléphone 390 px ; la barre latérale apparaît dès 900 px. L’écran de bureau, en bas, se joue : appuyez sur Lecture.</p></div><button class="ui-btn ui-btn--outline" id="set-theme" type="button"><i data-i="sun"></i>Voir en clair</button></div>
+
+<div class="galerie__grille">
+
+<!-- 1. Premier lancement -->
+<div class="cadre" id="ecran-1"><div class="cadre__nom">1 · Premier lancement</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><img class="ui-appbar__icon" src="set.svg" alt=""><span class="barre-haut__titre">Set</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--ghost ui-btn--sm">Passer</button></div></header>
+  <main class="contenu" style="padding-bottom:24px">
+    <div class="points" aria-label="Étape 3 sur 3"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <div class="entete"><p class="surtitre">Étape 3 sur 3</p><h1>Où en êtes-vous ?</h1><p class="attenue petit">Set vous propose un point de départ. Toutes les leçons restent ouvertes.</p></div>
+    <div role="radiogroup" style="display:flex;flex-direction:column;gap:10px">
+      <div class="choix" role="radio" aria-checked="false"><span class="rond"></span><div><p class="gras">Je n’ai jamais mixé</p><p class="attenue petit">Départ à la leçon 1.1 : deux morceaux, un seul rythme.</p></div></div>
+      <div class="choix" role="radio" aria-checked="true"><span class="rond"></span><div><p class="gras">Je cale avec Sync</p><p class="attenue petit">Départ à la leçon 2.3 : caler à l’oreille, avec le pitch et le nudge.</p></div></div>
+      <div class="choix" role="radio" aria-checked="false"><span class="rond"></span><div><p class="gras">Je cale à l’oreille</p><p class="attenue petit">Départ à la leçon 3.1 : le phrasé.</p></div></div>
+    </div>
+    <div class="carte" style="gap:8px">
+      <p class="petit"><span class="gras">Votre profil :</span> rekordbox, sans contrôleur.</p>
+      <p class="attenue tres-petit">Modifiable à tout moment dans Réglages.</p>
+    </div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+      <button class="ui-btn ui-btn--lg ui-btn--block">Commencer à la leçon 2.3</button>
+      <button class="ui-btn ui-btn--ghost ui-btn--block"><i data-i="headphones"></i>Tester le son</button>
+    </div>
+  </main>
+</div></div></div>
+
+<!-- 2. Parcours -->
+<div class="cadre" id="ecran-2"><div class="cadre__nom">2 · Parcours</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><img class="ui-appbar__icon" src="set.svg" alt=""><span class="barre-haut__titre">Set</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Thème : celui du système. Changer de thème"><i data-i="demi"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Réglages"><i data-i="reglages"></i></button></div></header>
+  <main class="contenu">
+    <div class="entete"><h1>Parcours</h1><p class="attenue petit">rekordbox · sans contrôleur</p></div>
+    <section class="carte">
+      <div><p class="surtitre">Reprendre · niveau 2, Caler</p><h2 class="carte__titre" style="margin-top:2px">2.3 Caler à l’oreille : pitch et nudge</h2></div>
+      <div class="ligne-flex petit attenue"><i data-i="circle-check" class="i--sm" style="color:var(--primary)"></i>Quiz réussi<span>·</span><i data-i="circle" class="i--sm"></i>Exercice à faire</div>
+      <button class="ui-btn ui-btn--block"><i data-i="play"></i>Continuer la leçon</button>
+    </section>
+    <section class="carte">
+      <div class="carte__entete"><h2 class="carte__titre">Séance du jour</h2></div>
+      <div class="ui-tabs ui-tabs--block" role="tablist" aria-label="Durée"><button class="ui-tabs__trigger" role="tab" aria-selected="false">15 min</button><button class="ui-tabs__trigger" role="tab" aria-selected="true">30 min</button><button class="ui-tabs__trigger" role="tab" aria-selected="false">45 min</button></div>
+      <ol class="liste">
+        <li class="ligne" style="min-height:44px"><span class="numero">1</span><span class="ligne__texte"><span class="ligne__titre">Qui va plus vite ?</span><span class="ligne__sous">Échauffer l’oreille · 3 min</span></span></li>
+        <li class="ligne" style="min-height:44px"><span class="numero">2</span><span class="ligne__texte"><span class="ligne__titre">Leçon 2.3, puis Caler le tempo</span><span class="ligne__sous">Niveau moyen · 12 min</span></span></li>
+        <li class="ligne" style="min-height:44px"><span class="numero">3</span><span class="ligne__texte"><span class="ligne__titre">Régler les niveaux</span><span class="ligne__sous">Votre résultat le plus faible · 5 min</span></span></li>
+        <li class="ligne" style="min-height:44px"><span class="numero">4</span><span class="ligne__texte"><span class="ligne__titre">Dans rekordbox : la grille</span><span class="ligne__sous">Étapes de la leçon 2.4 · 10 min</span></span></li>
+      </ol>
+      <button class="ui-btn ui-btn--outline ui-btn--block">Démarrer la séance</button>
+    </section>
+    <section class="carte">
+      <h2 class="carte__titre">Niveaux</h2>
+      <div class="niveaux">
+        <div class="niveau"><span>1 · Les bases</span><span class="chiffres attenue">6 sur 6</span><div class="jauge"><span style="width:100%"></span></div></div>
+        <div class="niveau"><span>2 · Caler</span><span class="chiffres attenue">2 sur 6</span><div class="jauge"><span style="width:33%"></span></div></div>
+        <div class="niveau"><span>3 · Enchaîner</span><span class="chiffres attenue">0 sur 6</span><div class="jauge"><span style="width:0"></span></div></div>
+      </div>
+    </section>
+  </main>
+  <nav class="onglets-bas" aria-label="Navigation"><a href="#" aria-current="page"><i data-i="route"></i>Parcours</a><a href="#"><i data-i="book"></i>Leçons</a><a href="#"><i data-i="disc"></i>Platines</a><a href="#"><i data-i="wrench"></i>Outils</a><a href="#"><i data-i="notebook"></i>Journal</a></nav>
+</div></div></div>
+
+<!-- 3. Leçons -->
+<div class="cadre" id="ecran-3"><div class="cadre__nom">3 · Leçons</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><img class="ui-appbar__icon" src="set.svg" alt=""><span class="barre-haut__titre">Set</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Thème : celui du système. Changer de thème"><i data-i="demi"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Réglages"><i data-i="reglages"></i></button></div></header>
+  <main class="contenu">
+    <div class="entete"><h1>Leçons</h1><p class="attenue petit">24 leçons en 4 niveaux · 8 faites</p></div>
+    <div class="ui-tabs ui-tabs--block" role="tablist"><button class="ui-tabs__trigger" role="tab" aria-selected="true">Toutes</button><button class="ui-tabs__trigger" role="tab" aria-selected="false">À faire</button><button class="ui-tabs__trigger" role="tab" aria-selected="false">Faites</button></div>
+    <section>
+      <div class="ligne-flex entre" style="padding:4px 0 2px"><h2 style="font-size:15px">2 · Caler</h2><span class="tres-petit attenue chiffres">2 sur 6</span></div>
+      <ul class="liste">
+        <li class="ligne"><i data-i="circle-check" class="etat etat--fait"></i><span class="ligne__texte"><span class="ligne__titre">2.1 Sync : ce qu’il fait, quand s’en passer</span><span class="ligne__sous">8 min · Caler le tempo</span></span><i data-i="chevron-right" class="attenue"></i></li>
+        <li class="ligne"><i data-i="circle-check" class="etat etat--fait"></i><span class="ligne__texte"><span class="ligne__titre">2.2 La pré-écoute au casque</span><span class="ligne__sous">10 min · Lancer au bon moment</span></span><i data-i="chevron-right" class="attenue"></i></li>
+        <li class="ligne"><i data-i="demi" class="etat" style="color:var(--primary)"></i><span class="ligne__texte"><span class="ligne__titre">2.3 Caler à l’oreille : pitch et nudge</span><span class="ligne__sous">12 min · commencée</span></span><i data-i="chevron-right" class="attenue"></i></li>
+        <li class="ligne"><i data-i="circle" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">2.4 Vérifier et corriger la grille</span><span class="ligne__sous">10 min · dans votre logiciel</span></span><i data-i="chevron-right" class="attenue"></i></li>
+        <li class="ligne"><i data-i="circle" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">2.5 Cue points et hot cues</span><span class="ligne__sous">8 min · Lancer au bon moment</span></span><i data-i="chevron-right" class="attenue"></i></li>
+        <li class="ligne"><i data-i="circle" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">2.6 Key lock (Master Tempo)</span><span class="ligne__sous">6 min · démonstration</span></span><i data-i="chevron-right" class="attenue"></i></li>
+      </ul>
+    </section>
+    <section>
+      <div class="ligne-flex entre" style="padding:4px 0 2px"><h2 style="font-size:15px">3 · Enchaîner</h2><span class="tres-petit attenue chiffres">0 sur 6</span></div>
+      <ul class="liste">
+        <li class="ligne"><i data-i="circle" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">3.1 Le phrasé</span><span class="ligne__sous">12 min · Lancer au bon moment</span></span><i data-i="chevron-right" class="attenue"></i></li>
+        <li class="ligne"><i data-i="circle" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">3.2 L’égaliseur et la bascule des basses</span><span class="ligne__sous">12 min · Bascule des basses</span></span><i data-i="chevron-right" class="attenue"></i></li>
+      </ul>
+    </section>
+  </main>
+  <nav class="onglets-bas" aria-label="Navigation"><a href="#"><i data-i="route"></i>Parcours</a><a href="#" aria-current="page"><i data-i="book"></i>Leçons</a><a href="#"><i data-i="disc"></i>Platines</a><a href="#"><i data-i="wrench"></i>Outils</a><a href="#"><i data-i="notebook"></i>Journal</a></nav>
+</div></div></div>
+
+<!-- 4. Fiche leçon -->
+<div class="cadre" id="ecran-4"><div class="cadre__nom">4 · Fiche leçon</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Retour aux leçons" style="margin-left:-8px"><i data-i="chevron-left"></i></button><span class="barre-haut__titre">3.1 Le phrasé</span><div class="barre-haut__actions"><span class="ui-badge ui-badge--secondary">12 min</span></div></header>
+  <main class="contenu" style="padding-bottom:24px;gap:14px">
+    <p class="petit"><span class="gras">Objectif :</span> lancer le morceau B pour que ses phrases tombent avec celles de A.</p>
+    <p class="petit attenue">En house, la musique avance par phrases de 8 mesures, soit 32 temps. Si B démarre au milieu d’une phrase de A, ses changements (breaks, entrées de basse) tombent à contretemps de la structure : ça s’entend, même calé à la milliseconde près.</p>
+    <svg viewBox="0 0 356 92" role="img" aria-label="Schéma : les phrases de A et de B alignées" style="width:100%">
+      <g class="schema"></g>
+    </svg>
+    <section class="carte" style="padding:12px;flex-direction:row;align-items:center;gap:12px">
+      <button class="ui-btn ui-btn--icon" aria-label="Écouter la démonstration"><i data-i="play"></i></button>
+      <div style="flex:1"><p class="petit gras">À l’oreille</p><p class="tres-petit attenue">B lancé une mesure trop tard, puis sur la phrase · 0:48</p></div>
+    </section>
+    <div class="ui-tabs ui-tabs--block" role="tablist" aria-label="Logiciel"><button class="ui-tabs__trigger" role="tab" aria-selected="false">Serato DJ</button><button class="ui-tabs__trigger" role="tab" aria-selected="true">rekordbox</button></div>
+    <section class="carte" style="gap:12px">
+      <p class="tres-petit attenue">Mode Performance, préréglage clavier « Performance 1 ».</p>
+      <ol class="etapes">
+        <li><span class="coche coche--faite"><i data-i="check" class="i--sm"></i></span><span>Chargez B sur la platine 2 : <span class="touche">Maj</span> + <span class="touche">→</span>.</span></li>
+        <li><span class="coche coche--faite"><i data-i="check" class="i--sm"></i></span><span>Vérifiez que sa grille part du premier temps, sinon corrigez-la avec <span class="bouton-logiciel">GRID EDIT</span> (leçon 2.4).</span></li>
+        <li><span class="coche"></span><span>Posez le hot cue A sur ce premier temps : <span class="touche">6</span>.</span></li>
+        <li><span class="coche"></span><span>Calez B sur A : <span class="bouton-logiciel">BEAT SYNC</span> (<span class="touche">Y</span>) ou à l’oreille.</span></li>
+        <li><span class="coche"></span><span>Sur la forme d’onde de A, comptez 8 mesures depuis le dernier changement : c’est la prochaine phrase.</span></li>
+        <li><span class="coche"></span><span>Lancez B sur le premier temps de cette phrase : <span class="touche">N</span>.</span></li>
+      </ol>
+      <p class="tres-petit attenue">rekordbox 7.3.0 · manuel et raccourcis officiels · vérifié le 5 décembre 2026</p>
+    </section>
+    <button class="ui-btn ui-btn--block" style="margin-top:2px"><i data-i="disc"></i>S’entraîner : Lancer au bon moment</button>
+  </main>
+</div></div></div>
+
+<!-- 5. Platines (téléphone) -->
+<div class="cadre" id="ecran-5"><div class="cadre__nom">5 · Platines</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><img class="ui-appbar__icon" src="set.svg" alt=""><span class="barre-haut__titre">Platines</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--outline ui-btn--sm">Exercices</button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Aides visuelles affichées"><i data-i="eye"></i></button></div></header>
+  <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:6px">
+    <canvas class="onde" data-statique="1" width="366" height="96" style="width:100%;height:96px;border-radius:10px;background:var(--card);border:1px solid var(--border)" aria-label="Formes d’onde de A et B"></canvas>
+    <div class="ligne-flex entre tres-petit"><span class="ligne-flex"><span class="lettre lettre--a" style="width:18px;height:18px;font-size:11px">A</span><span class="chiffres">124,00</span><span class="attenue">8A</span></span><span class="attenue chiffres">B en avance de 14 ms</span><span class="ligne-flex"><span class="chiffres">124,40</span><span class="attenue">9A</span><span class="lettre lettre--b" style="width:18px;height:18px;font-size:11px">B</span></span></div>
+  </div>
+  <main class="contenu" style="padding-top:12px;gap:12px;padding-bottom:200px">
+    <div class="ui-tabs ui-tabs--block" role="tablist" aria-label="Platine ou mixette"><button class="ui-tabs__trigger" role="tab" aria-selected="false"><span class="lettre lettre--a" style="width:18px;height:18px;font-size:11px">A</span>Platine</button><button class="ui-tabs__trigger" role="tab" aria-selected="false">Mixette</button><button class="ui-tabs__trigger" role="tab" aria-selected="true"><span class="lettre lettre--b" style="width:18px;height:18px;font-size:11px">B</span>Platine</button></div>
+    <div class="ligne-flex entre"><div><p class="tres-petit attenue">03 · Tech house · 126 · 9A</p><p class="bpm">124,40 <span class="petit attenue" style="font-weight:500">−1,27 %</span></p></div><div style="text-align:right"><p class="tres-petit attenue chiffres">Phrase 2 · mesure 3</p><div class="compteur" style="width:96px;margin-top:6px"><span class="on un"></span><span></span><span></span><span></span></div></div></div>
+    <div class="pads"><span class="pad pad--pose">1</span><span class="pad pad--pose">2</span><span class="pad">3</span><span class="pad">4</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+      <button class="ui-btn ui-btn--outline">Sync</button><button class="ui-btn ui-btn--outline">Key lock</button><button class="ui-btn ui-btn--outline"><i data-i="repeat"></i>4 temps</button>
+    </div>
+    <section class="carte" style="padding:12px;gap:10px">
+      <div class="ligne-flex entre"><p class="petit gras">Mixette rapide</p><span class="tres-petit attenue">tout dans l’onglet Mixette</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:6px">
+        <div class="voie"><div class="rotatif" style="--r:0deg"></div><span class="voie__nom">Graves A</span></div>
+        <div class="voie"><div class="rotatif rotatif--coupe" style="--r:-135deg"></div><span class="voie__nom">Graves B</span></div>
+        <div class="voie"><div class="rotatif" style="--r:0deg"></div><span class="voie__nom">Filtre B</span></div>
+        <div class="voie"><div class="rotatif" style="--r:-20deg"></div><span class="voie__nom">Gain B</span></div>
+      </div>
+    </section>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="ui-btn ui-btn--secondary ui-btn--lg">Cue</button><button class="ui-btn ui-btn--lg"><i data-i="pause"></i>Pause</button>
+    </div>
+  </main>
+  <section style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px 14px;border-top:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;gap:6px">
+    <div class="ligne-flex entre tres-petit"><span class="attenue">Pitch de B</span><span class="chiffres attenue">±8 %</span></div>
+    <div class="glissiere"><span class="centre"></span><span class="poignee" style="left:42%"></span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="ui-btn ui-btn--outline"><i data-i="minus"></i>Freiner</button><button class="ui-btn ui-btn--outline"><i data-i="plus"></i>Accélérer</button>
+    </div>
+    <div class="ligne-flex tres-petit" style="margin-top:4px"><span class="lettre lettre--a" style="width:18px;height:18px;font-size:11px">A</span><div class="glissiere" style="flex:1;height:32px"><span class="centre"></span><span class="poignee" style="left:62%;height:24px;margin-top:-12px"></span></div><span class="lettre lettre--b" style="width:18px;height:18px;font-size:11px">B</span></div>
+  </section>
+</div></div></div>
+
+<!-- 6. Bilan d’exercice -->
+<div class="cadre" id="ecran-6"><div class="cadre__nom">6 · Bilan d’exercice</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Fermer" style="margin-left:-8px"><i data-i="x"></i></button><span class="barre-haut__titre">Caler le tempo</span><div class="barre-haut__actions"><span class="ui-badge ui-badge--secondary">Moyen</span></div></header>
+  <main class="contenu" style="padding-bottom:24px">
+    <div class="ligne-flex" style="gap:12px"><span class="ui-badge ui-badge--success" style="font-size:14px;padding:4px 12px"><i data-i="check" class="i--sm"></i>Calé</span><p class="petit attenue">Nouveau record à ce niveau</p></div>
+    <div class="mesures">
+      <div class="mesure"><span class="mesure__valeur">0,03 BPM</span><span class="mesure__nom">Écart de tempo final</span></div>
+      <div class="mesure"><span class="mesure__valeur">8 ms</span><span class="mesure__nom">Décalage moyen des temps</span></div>
+      <div class="mesure"><span class="mesure__valeur">2 ms</span><span class="mesure__nom">Dérive sur 8 mesures</span></div>
+      <div class="mesure"><span class="mesure__valeur">0:47</span><span class="mesure__nom">Temps mis</span></div>
+    </div>
+    <p class="petit">À 8 ms, on n’entend qu’un seul kick. Au-delà de 25 ms, les deux grosses caisses se séparent et l’on entend un galop.</p>
+    <section class="carte">
+      <div class="carte__entete"><h2 class="carte__titre">Vos 8 derniers essais</h2><span class="tres-petit attenue">décalage en ms</span></div>
+      <svg class="essais" viewBox="0 0 320 110" role="img" aria-label="Décalage des 8 derniers essais : 41, 33, 29, 22, 24, 15, 11 et 8 ms" style="width:100%"></svg>
+    </section>
+    <p class="tres-petit attenue">Seuils de l’appli : calé sous 0,05 BPM et 10 ms ; presque sous 0,15 BPM et 25 ms. Modifiables dans Réglages.</p>
+    <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="ui-btn ui-btn--outline"><i data-i="rotate"></i>Recommencer</button><button class="ui-btn">Niveau difficile</button>
+    </div>
+    <button class="ui-btn ui-btn--ghost ui-btn--block"><i data-i="book"></i>Revoir la leçon 2.3</button>
+  </main>
+</div></div></div>
+
+<!-- 7. Roue harmonique -->
+<div class="cadre" id="ecran-7"><div class="cadre__nom">7 · Outils : roue harmonique</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><img class="ui-appbar__icon" src="set.svg" alt=""><span class="barre-haut__titre">Set</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Thème : celui du système. Changer de thème"><i data-i="demi"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Réglages"><i data-i="reglages"></i></button></div></header>
+  <main class="contenu" style="gap:12px">
+    <div class="entete"><h1>Outils</h1></div>
+    <div class="puces"><button class="puce" aria-pressed="true">Roue</button><button class="puce" aria-pressed="false">Tempo</button><button class="puce" aria-pressed="false">Compteur</button><button class="puce" aria-pressed="false">Set</button><button class="puce" aria-pressed="false">Correspondances</button></div>
+    <svg class="roue" viewBox="-110 -110 220 220" role="img" aria-label="Roue harmonique, 8A choisi : compatibles 7A, 9A et 8B" style="width:100%;max-width:300px;align-self:center"></svg>
+    <section class="carte" style="gap:8px">
+      <div class="carte__entete"><h2 class="carte__titre">8A · la mineur</h2><button class="ui-btn ui-btn--outline ui-btn--sm"><i data-i="play"></i>Écouter</button></div>
+      <ul class="liste">
+        <li class="ligne" style="min-height:36px;padding:4px 0"><span class="ligne__titre" style="flex:1">8A · même tonalité</span><span class="ui-badge ui-badge--success">Compatible</span></li>
+        <li class="ligne" style="min-height:36px;padding:4px 0"><span class="ligne__titre" style="flex:1">7A, 9A · voisines</span><span class="ui-badge ui-badge--success">Compatible</span></li>
+        <li class="ligne" style="min-height:36px;padding:4px 0"><span class="ligne__titre" style="flex:1">8B · do majeur, relative</span><span class="ui-badge ui-badge--success">Compatible</span></li>
+        
+      </ul>
+    </section>
+    <p class="tres-petit attenue">Les autres cases risquent de frotter. Pitch de +6 % sans key lock : 8A sonne environ comme 3A.</p>
+  </main>
+  <nav class="onglets-bas" aria-label="Navigation"><a href="#"><i data-i="route"></i>Parcours</a><a href="#"><i data-i="book"></i>Leçons</a><a href="#"><i data-i="disc"></i>Platines</a><a href="#" aria-current="page"><i data-i="wrench"></i>Outils</a><a href="#"><i data-i="notebook"></i>Journal</a></nav>
+</div></div></div>
+
+<!-- 8. Préparer un set -->
+<div class="cadre" id="ecran-8"><div class="cadre__nom">8 · Préparer un set</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Retour aux outils" style="margin-left:-8px"><i data-i="chevron-left"></i></button><span class="barre-haut__titre">Warm-up de vendredi</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Exporter"><i data-i="download"></i></button></div></header>
+  <main class="contenu" style="gap:10px">
+    <div class="ligne-flex entre petit"><span class="attenue chiffres">6 morceaux · 38 min · courbe : montée</span></div>
+    <svg class="courbe" viewBox="0 0 356 70" role="img" aria-label="Tempo de 122 à 126 BPM et énergie de 4 à 8 le long du set" style="width:100%"></svg>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="ui-btn ui-btn--outline ui-btn--sm"><i data-i="upload"></i>Importer (XML)</button><button class="ui-btn ui-btn--sm"><i data-i="list"></i>Proposer un ordre</button>
+    </div>
+    <ol class="liste" style="gap:0">
+      <li class="ligne" style="min-height:46px;border:0;padding:4px 0"><span class="numero">1</span><span class="ligne__texte"><span class="ligne__titre">Lagon</span><span class="ligne__sous chiffres">122 BPM · 8A · énergie 4</span></span></li>
+      <li class="enchainement"><span class="ui-badge ui-badge--success">Facile</span>voisine, +0,8 %</li>
+      <li class="ligne" style="min-height:46px;border:0;padding:4px 0"><span class="numero">2</span><span class="ligne__texte"><span class="ligne__titre">Alizé</span><span class="ligne__sous chiffres">123 BPM · 9A · énergie 5</span></span></li>
+      <li class="enchainement"><span class="ui-badge ui-badge--success">Facile</span>relative, +0,8 %</li>
+      <li class="ligne" style="min-height:46px;border:0;padding:4px 0"><span class="numero">3</span><span class="ligne__texte"><span class="ligne__titre">Récif</span><span class="ligne__sous chiffres">124 BPM · 9B · énergie 5</span></span></li>
+      <li class="enchainement"><span class="ui-badge ui-badge--destructive">Risqué</span>9B vers 2A : tonalités éloignées</li>
+      <li class="ligne" style="min-height:46px;border:0;padding:4px 0"><span class="numero">4</span><span class="ligne__texte"><span class="ligne__titre">Mangrove</span><span class="ligne__sous chiffres">125 BPM · 2A · énergie 6</span></span></li>
+      <li class="enchainement"><span class="ui-badge ui-badge--warning">Attention</span>saut d’énergie de 3</li>
+      <li class="ligne" style="min-height:46px;border:0;padding:4px 0"><span class="numero">5</span><span class="ligne__texte"><span class="ligne__titre">Corail</span><span class="ligne__sous chiffres">126 BPM · 3A · énergie 9</span></span></li>
+    </ol>
+  </main>
+  <nav class="onglets-bas" aria-label="Navigation"><a href="#"><i data-i="route"></i>Parcours</a><a href="#"><i data-i="book"></i>Leçons</a><a href="#"><i data-i="disc"></i>Platines</a><a href="#" aria-current="page"><i data-i="wrench"></i>Outils</a><a href="#"><i data-i="notebook"></i>Journal</a></nav>
+</div></div></div>
+
+<!-- 9. Journal -->
+<div class="cadre" id="ecran-9"><div class="cadre__nom">9 · Journal</div><div class="tel"><div class="coque">
+  <header class="barre-haut"><img class="ui-appbar__icon" src="set.svg" alt=""><span class="barre-haut__titre">Set</span><div class="barre-haut__actions"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Thème : celui du système. Changer de thème"><i data-i="demi"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Réglages"><i data-i="reglages"></i></button></div></header>
+  <main class="contenu" style="gap:14px">
+    <div class="entete"><h1>Journal</h1></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="ui-btn ui-btn--outline ui-btn--sm"><i data-i="plus"></i>Entraînement</button><button class="ui-btn ui-btn--outline ui-btn--sm"><i data-i="headphones"></i>Évaluer un mix</button></div>
+    <section class="carte" style="gap:8px">
+      <div class="carte__entete"><h2 class="carte__titre">Minutes par semaine</h2><span class="tres-petit attenue chiffres">74 min cette semaine</span></div>
+      <svg class="semaines" viewBox="0 0 320 90" role="img" aria-label="Minutes par semaine sur 8 semaines : 20, 35, 0, 45, 60, 50, 85 et 74" style="width:100%"></svg>
+    </section>
+    <section class="carte" style="gap:10px">
+      <div class="carte__entete"><div><p class="surtitre">Mix évalué · mercredi 3 décembre</p><h2 class="carte__titre">Warm-up de vendredi, prise 2</h2></div><span class="ui-badge ui-badge--secondary">38 min</span></div>
+      <div class="criteres" style="display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13px"></div>
+      <div class="encart"><p><span class="gras">À travailler :</span> basses et égaliseur. Leçon 3.2, exercice Bascule des basses.</p></div>
+    </section>
+    <ul class="liste">
+      <li class="ligne"><i data-i="disc" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">Séance de 32 min</span><span class="ligne__sous">Hier · 3 exercices, leçon 2.3</span></span><span class="ui-badge ui-badge--success">Calé</span></li>
+      <li class="ligne"><i data-i="notebook" class="etat"></i><span class="ligne__texte"><span class="ligne__titre">rekordbox, 40 min</span><span class="ligne__sous">Mardi · calage, grille</span></span></li>
+    </ul>
+  </main>
+  <nav class="onglets-bas" aria-label="Navigation"><a href="#"><i data-i="route"></i>Parcours</a><a href="#"><i data-i="book"></i>Leçons</a><a href="#"><i data-i="disc"></i>Platines</a><a href="#"><i data-i="wrench"></i>Outils</a><a href="#" aria-current="page"><i data-i="notebook"></i>Journal</a></nav>
+</div></div></div>
+
+</div>
+
+<!-- 10. Bureau : platines jouables -->
+<div class="bureau-cadre" id="ecran-10"><div class="cadre__nom">10 · Platines au bureau (1290 px) : jouable, avec du son</div>
+<div class="bureau">
+  <aside style="border-right:1px solid var(--border);background:var(--sidebar);display:flex;flex-direction:column;gap:4px;padding:12px">
+    <div class="ligne-flex" style="padding:6px 8px 14px;gap:10px"><img src="set.svg" alt="" style="width:28px;height:28px"><span class="gras">Set</span></div>
+    <a class="nav-lat" href="#"><i data-i="route"></i>Parcours</a>
+    <a class="nav-lat" href="#"><i data-i="book"></i>Leçons</a>
+    <a class="nav-lat" href="#" aria-current="page"><i data-i="disc"></i>Platines</a>
+    <a class="nav-lat" href="#"><i data-i="wrench"></i>Outils</a>
+    <a class="nav-lat" href="#"><i data-i="notebook"></i>Journal</a>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:4px">
+      <a class="nav-lat" href="#"><i data-i="reglages"></i>Réglages</a>
+      <p class="tres-petit attenue" style="padding:8px">Vos données restent sur cet appareil.</p>
+    </div>
+  </aside>
+  <div style="display:flex;flex-direction:column;min-width:0">
+    <header class="barre-haut"><span class="barre-haut__titre">Platines · mix libre</span><span class="tres-petit attenue">Mission : calez B sur A au pitch, puis faites la bascule des basses au début d’une phrase.</span><div class="barre-haut__actions"><label class="ligne-flex petit" style="gap:8px;padding:0 10px"><input type="checkbox" role="switch" class="ui-switch" id="aides" checked>Aides visuelles</label><button class="ui-btn ui-btn--outline ui-btn--sm">Exercices</button><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Raccourcis clavier"><i data-i="keyboard"></i></button></div></header>
+    <div style="padding:14px 16px 0;display:flex;flex-direction:column;gap:8px">
+      <canvas class="onde" id="onde-bureau" width="1018" height="150" style="width:100%;height:150px;border-radius:12px;background:var(--card);border:1px solid var(--border)" aria-label="Formes d’onde de A et B"></canvas>
+      <div class="ligne-flex entre petit"><span class="attenue chiffres" id="info-a">A · phrase 1 · mesure 1</span><span class="chiffres gras" id="decalage">Lancez les deux platines</span><span class="attenue chiffres" id="info-b">B · phrase 1 · mesure 1</span></div>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 300px 1fr;gap:14px;padding:14px 16px 16px;min-height:0">
+      <section class="carte platine" data-p="a"></section>
+      <section class="carte" id="mixette" style="gap:10px"></section>
+      <section class="carte platine" data-p="b"></section>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="maquette.js"></script>
+</body>
+</html>

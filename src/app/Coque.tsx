@@ -4,6 +4,7 @@ import { BookOpen, Disc3, NotebookPen, Route, Settings, Wrench } from 'lucide-re
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BoutonTheme } from './BoutonTheme';
+import { LienPerso } from './LienPerso';
 import { Logo } from './Logo';
 import { PremierLancement } from './PremierLancement';
 import { BandeauPwa, BoutonInstaller } from './Pwa';
@@ -53,6 +54,7 @@ export function Coque() {
                 <Settings aria-hidden="true" />
               </Link>
             </Button>
+            <LienPerso />
           </div>
         </div>
       </header>

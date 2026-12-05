@@ -1,7 +1,7 @@
 {
   "name": "set",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Set : apprendre à mixer la house et l’électro avec Serato DJ ou rekordbox, hors ligne et sans compte.",
   "license": "MIT",
   "type": "module",

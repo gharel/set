@@ -70,6 +70,13 @@ test('bouton de thème : trois états gardés sous skazy-outils:theme', async ({
   expect(await page.evaluate(() => localStorage.getItem('skazy-outils:theme'))).toBeNull();
 });
 
+test('en-tête : le logo « gh. » ramène à la page des projets perso', async ({ page }) => {
+  await profilPret(page);
+  const lien = page.getByRole('banner').getByRole('link', { name: 'Projets perso de Guillaume Harel' });
+  await expect(lien).toBeVisible();
+  await expect(lien).toHaveAttribute('href', 'https://gharel.github.io/perso/');
+});
+
 test.describe('hors ligne', () => {
   test.use({ serviceWorkers: 'allow' });
   test('après la première visite, l’appli s’ouvre réseau coupé', async ({ page, context }) => {

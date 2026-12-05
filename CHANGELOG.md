@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.3.1 (6 décembre 2026)
+
+- **En-tête** : le logo « gh. » ramène à la page des projets perso, comme dans les autres applis.
+
 ## 0.3.0 (5 décembre 2026)
 
 - **Retours selon l’endroit d’où l’on vient** : un exercice lancé depuis une fiche leçon, le parcours, les platines ou le journal y ramène, par « Quitter » comme par le bilan, qui nomme l’écran (« Leçon 1.1 »). Lancé d’une leçon, le bilan dit si l’essai compte pour elle et propose « Revenir à la leçon ».

@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ChevronRight, Info } from 'lucide-react';
+import { RechercheMaj } from '@/app/Pwa';
 import { reglerUn, useReglages } from '@/app/reglages';
 import type { Depart, Logiciel, Materiel, Notation } from '@/domaine/types';
 import { PLAGES_PITCH } from '@/domaine/tempo';
@@ -22,6 +23,7 @@ const SECTIONS = [
   { id: 'latence', nom: 'Latence' },
   { id: 'seuils', nom: 'Seuils' },
   { id: 'donnees', nom: 'Données' },
+  { id: 'version', nom: 'Version' },
 ] as const;
 
 const LOGICIELS: { v: Logiciel | 'aucun'; nom: string; detail?: string }[] = [
@@ -216,6 +218,11 @@ export default function Reglages() {
 
       <Carte id="donnees" titre="Données" className="scroll-mt-20">
         <Donnees derniereSauvegarde={r.derniereSauvegarde} />
+      </Carte>
+
+      <Carte id="version" titre="Version" className="scroll-mt-20">
+        <p className="text-sm">Set {typeof __VERSION__ === 'string' ? __VERSION__ : ''}</p>
+        <RechercheMaj />
       </Carte>
 
       <Link to="/a-propos" className="-mx-2 flex min-h-13 items-center gap-3 rounded-md px-2 py-2 hover:bg-accent">

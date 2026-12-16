@@ -6,7 +6,7 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-Version 0.3.1 du 6 décembre 2026 : lots 1 et 2 codés (specs 001 à 009), nom **Set**, icône n° 1 « jog » (`docs/identite/une-platine/01-jog.svg`), marque aqua (teinte 178). Dépôt public `gharel/set` (MIT), publié sur https://gharel.github.io/set/ par GitHub Actions depuis `main`. Le lot 3 (spec 010 : vos morceaux, contrôleur MIDI, deux sorties) reste **à valider** avant tout code. Pas encore vérifié : l’écoute réelle des pistes et de l’égaliseur, l’usage sur un vrai iPhone.
+Version 0.3.2 du 16 décembre 2026 : lots 1 et 2 codés (specs 001 à 009), nom **Set**, icône n° 1 « jog » (`docs/identite/une-platine/01-jog.svg`), marque aqua (teinte 178). Dépôt public `gharel/set` (MIT), publié sur https://gharel.github.io/set/ par GitHub Actions depuis `main`. Le lot 3 (spec 010 : vos morceaux, contrôleur MIDI, deux sorties) reste **à valider** avant tout code. Pas encore vérifié : l’écoute réelle des pistes et de l’égaliseur, l’usage sur un vrai iPhone.
 
 ## Le produit
 
@@ -38,5 +38,5 @@ docs/                     PLAN.md, BENCHMARK.md, LOGICIELS.md, adr/, specs/, ide
 - **Musique** : aucune piste ni échantillon sous droits ; tout est généré (ADR 0002).
 - **Seuils** des exercices : présentés comme des choix de l’appli, jamais comme des valeurs scientifiques.
 - **Specs** : une fonctionnalité nouvelle = un fichier dans `docs/specs/`, validé avant le code ; statut en tête de chaque spec, mis à jour quand elle est codée.
-- **Données** : locales (ADR 0003), aucune requête réseau après le chargement.
+- **Données** : locales (ADR 0003), aucune requête réseau après le chargement, sauf la recherche de mise à jour (spec 011).
 - **Vérifier** avant de dire « fini » : Vitest, Playwright (320, 390, 820, 1440 px, clair et sombre), axe-core, hors ligne, iPhone (WebKit) avec Dark Reader injecté.

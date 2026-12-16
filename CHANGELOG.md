@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.3.2 (16 décembre 2026)
+
+- **Rechercher une mise à jour** : un bouton dans Réglages cherche la nouvelle version, dit où il en est, puis l’applique. L’appli cherche aussi d’elle-même au retour au premier plan.
+
 ## 0.3.1 (6 décembre 2026)
 
 - **En-tête** : le logo « gh. » ramène à la page des projets perso, comme dans les autres applis.
